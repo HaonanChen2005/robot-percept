@@ -76,8 +76,9 @@ class Solver(threading.Thread):
 
 
 class Window(W.QMainWindow):
-    def __init__(self, session=None):
+    def __init__(self, session=None, simple=False):
         super().__init__()
+        self.simple = simple
         self.setWindowTitle("固定相机 → robot base 外参 · candidate / 未实装验收")
         self.resize(1220, 900)
         self.session = session or Session()
@@ -98,6 +99,8 @@ class Window(W.QMainWindow):
         self.status = W.QLabel("离线就绪；没有 ROS 连接。所有结果均为 candidate，不是硬件验收。")
         self.status.setWordWrap(True)
         self.statusBar().addWidget(self.status, 1)
+        if simple:
+            self._simple_layout()
         self.load_config_widgets()
         self.refresh_table()
         self.timer = QtCore.QTimer(self)
@@ -184,6 +187,7 @@ class Window(W.QMainWindow):
 
     def _capture_tab(self):
         page = W.QWidget()
+        self.capture_page = page
         layout = W.QVBoxLayout(page)
         row = W.QHBoxLayout()
         layout.addLayout(row)
@@ -251,6 +255,7 @@ class Window(W.QMainWindow):
         layout.addLayout(row)
         self.reference_button = self.button("读入参照 JSON 文件", self.reference_file, row)
         self.apply_button = self.button("应用当前样本（方向确认后才关联参照）", self.apply_sample, row)
+        self.capture_bottom_row = row
         self.tabs.addTab(page, "2 预览 / 样本 / 外部参照")
         self.split.currentIndexChanged.connect(self.editor_edited)
         self.candidate.currentIndexChanged.connect(self.candidate_changed)
@@ -258,6 +263,17 @@ class Window(W.QMainWindow):
             widget.toggled.connect(self.editor_edited)
         self.exclusion_reason.textChanged.connect(self.editor_edited)
         self.reference.textChanged.connect(self.editor_edited)
+
+    def _simple_layout(self):
+        self.setWindowTitle("相机预览 / 样本采集")
+        self.tabs.removeTab(2)
+        self.tabs.removeTab(0)
+        for widget in (self.import_button, self.snapshot_confirm, self.max_age, self.split, self.candidate,
+                       self.candidate_confirm, self.orientation_confirm, self.reverse_button, self.excluded,
+                       self.exclusion_reason, self.reference, self.reference_button, self.apply_button):
+            widget.hide()
+        self.button("保存新目录", self.save_session, self.capture_bottom_row)
+        self.status.setText("预览就绪：勾选授权后连接 ROS；冻结 / 返回预览；保存新目录。")
 
     def _result_tab(self):
         page = W.QWidget()
@@ -611,7 +627,7 @@ def main(args):
     app = W.QApplication(sys.argv[:1])
     try:
         session = Session.open(args.session) if args.session else None
-        window = Window(session)
+        window = Window(session, simple=args.simple)
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2

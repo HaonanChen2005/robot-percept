@@ -6,6 +6,7 @@ import sys
 def parser():
     root = argparse.ArgumentParser(description=__doc__)
     root.add_argument("--session", help="打开已保存的 session 目录（重新验证，不恢复结果）")
+    root.add_argument("--simple", action="store_true", help="只显示相机预览、冻结和保存，收起外参设置")
     return root
 
 

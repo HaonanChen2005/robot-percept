@@ -36,3 +36,6 @@ venv/
 !/data/kettleblack/scenes/scene_03/pose_result_sam2.json
 !/data/kettleblack/scenes/scene_03/pose_result_sam2_aligned.json
 !/data/kettleblack/scenes/scene_03/pose_surface_sam2_aligned.png
+
+# Feishu weekly-report outputs
+/out/weekly_report_*/
