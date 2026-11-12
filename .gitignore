@@ -25,4 +25,15 @@ venv/
 .env
 .env.*
 
-/data/kettleblack/scenes/scene_01/
+/data/kettleblack/scenes/**
+!/data/kettleblack/scenes/scene_03/mask**.*
+
+# scene_03: track only the accepted mask, configuration and results
+/data/kettleblack/scenes/scene_03/*
+!/data/kettleblack/scenes/scene_03/snapshot.json
+!/data/kettleblack/scenes/scene_03/color_000000.png
+!/data/kettleblack/scenes/scene_03/mask_sam2_1.png
+!/data/kettleblack/scenes/scene_03/mask_sam2_1_preview.png
+!/data/kettleblack/scenes/scene_03/pose_result_sam2.json
+!/data/kettleblack/scenes/scene_03/pose_result_sam2_aligned.json
+!/data/kettleblack/scenes/scene_03/pose_surface_sam2_aligned.png
