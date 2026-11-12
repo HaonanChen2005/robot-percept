@@ -1,0 +1,80 @@
+{
+  "source": "/home/daisy/regrind-vision-deploy/data/kettleblack/simulator/data/hand2_right/kettleblack_meshtip_v1/object",
+  "copied_to": "data/kettleblack/model (local, git-ignored)",
+  "file_count": 14,
+  "total_bytes": 3572312,
+  "files": [
+    {
+      "path": "KettleBlack.mtl",
+      "bytes": 236,
+      "sha256": "33c0ae23700e751f0260557970d14cd53003b6e9d116bb88a923c3847fbcdecc"
+    },
+    {
+      "path": "KettleBlack.obj",
+      "bytes": 869032,
+      "sha256": "a627d1678b095dbe735096003ff39c8ea44b6b853d3aed04a49a9e57000d10cc"
+    },
+    {
+      "path": "collision_parts/part_000.obj",
+      "bytes": 32556,
+      "sha256": "c64b633762e76636bea3f5b6bcbf9dfc694b1bc77e2194ae7cab3562ebaee5ef"
+    },
+    {
+      "path": "collision_parts/part_001.obj",
+      "bytes": 23067,
+      "sha256": "b5566bcb124aaca8eec81cf15bd2302aa1e2bcd6b791128c235b60fdbfb47c23"
+    },
+    {
+      "path": "collision_parts/part_002.obj",
+      "bytes": 17062,
+      "sha256": "575f7ad910a5ebd57f8df0b41b5a372eaa25b694c460562afdfa7d70c695f120"
+    },
+    {
+      "path": "collision_parts/part_003.obj",
+      "bytes": 10169,
+      "sha256": "cd3368028a002f72f186c3c20320cbafd5168d693c8399e2d811b8e3946cf97d"
+    },
+    {
+      "path": "collision_parts/part_004.obj",
+      "bytes": 53058,
+      "sha256": "77f44f7be0d6812318efd994c5a29b0a02553699a7649cdcdd0186fe6f2d2de9"
+    },
+    {
+      "path": "collision_parts/part_005.obj",
+      "bytes": 40030,
+      "sha256": "18ac9cc3eeafa271e5eee4e253ba0dc23677f5e4e6fa4b9a82910cb03669c881"
+    },
+    {
+      "path": "collision_parts/part_006.obj",
+      "bytes": 87247,
+      "sha256": "634c4a555f95eb99123b8ff93bb3f15cfc213dc4337cc45d2e25dc9bfa7ea639"
+    },
+    {
+      "path": "collision_parts/part_007.obj",
+      "bytes": 75055,
+      "sha256": "27b2529665cd91353d710f05d6418dfc1a490a19d4a7dc8b8d201cc1f8704aba"
+    },
+    {
+      "path": "collision_parts/part_008.obj",
+      "bytes": 34629,
+      "sha256": "bc772da21417c20d70f9ee67693875f8fa5fd9da5b88617ee9a5ea3f7cf275ed"
+    },
+    {
+      "path": "collision_parts/part_009.obj",
+      "bytes": 30957,
+      "sha256": "5df655e751c6796ec18094a7e2e19e1367feb3961af82de0b80bbe7006aee60d"
+    },
+    {
+      "path": "kettleblack.urdf",
+      "bytes": 2281,
+      "sha256": "899eae84f0eef595315648c09d6266570e34e2db974bf481aac9d8306b30bae3"
+    },
+    {
+      "path": "KettleBlack.jpg",
+      "bytes": 2296933,
+      "sha256": "8ba9a1e00134f02951ce94a96da3a995138b790b2317507cee47c9da36627f15",
+      "source": "RTX xsuper:/mnt/nist/nas_24/nist/TactiDex/TactiDex_objects/KettleBlack/KettleBlack.jpg"
+    }
+  ],
+  "notes": "KettleBlack rigid object; no articulation. OBJ/MTL hashes match the NAS copies. KettleBlack.jpg texture downloaded from the RTX NAS mount on 2026-11-11; texture reference in MTL is now satisfied."
+}
