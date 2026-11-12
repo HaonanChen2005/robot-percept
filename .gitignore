@@ -24,3 +24,5 @@ venv/
 *.pt
 .env
 .env.*
+
+/data/kettleblack/scenes/scene_01/
