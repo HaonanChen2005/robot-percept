@@ -9,7 +9,6 @@ venv/
 # Local-only calibration records (data/), outputs, models and machine-local files.
 # Versioned camera, board and DDS configuration lives in config/.
 # Raw captures stay out of git; reusable models and milestone results are retained.
-/data/vision_calibration/
 /data/kettleblack/scenes/scene_01_no_kettle_link_check/
 /data/kettleblack/scenes/scene_01_top_cropped/
 /data/kettleblack/scenes/scene_02/

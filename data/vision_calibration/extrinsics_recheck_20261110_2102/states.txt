@@ -1,0 +1,3 @@
+# pose 02: sample 3/3 read just before the snapshot
+02 sample=3/3 arm=left frame=299657 counter=advanced mode_raw=0 commanded_state_raw=-1 error_raw=0 position_degrees=[51.4582633972168, -67.35466766357422, -53.29465103149414, -64.39988708496094, 53.218048095703125, 16.08392333984375, 0.5987960696220398]
+02 sample=3/3 arm=right frame=299657 counter=advanced mode_raw=0 commanded_state_raw=-1 error_raw=0 position_degrees=[-51.46023178100586, -67.35551452636719, 53.29683303833008, -64.39945220947266, -53.220157623291016, 16.07680892944336, -0.5986038446426392]

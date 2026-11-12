@@ -1,0 +1,158 @@
+{
+  "record_type": "extrinsics_recheck",
+  "date": "2026-11-10",
+  "time_local": "21:02",
+  "purpose": "Re-check of the approved head D435 extrinsic at a second static arm pose (arm overlay + native depth).",
+  "verdict": {
+    "by": "user",
+    "result": "passed",
+    "basis": "arm overlay judged aligned by the user"
+  },
+  "extrinsic_checked": {
+    "file": "config/cameras/d435/extrinsics_base_link_20261110.json",
+    "transform": "base_link <- d435_color_optical_frame (camera_pose.json, unchanged)"
+  },
+  "pose": {
+    "joint_degrees": {
+      "left": [
+        51.458,
+        -67.355,
+        -53.295,
+        -64.4,
+        53.218,
+        16.084,
+        0.599
+      ],
+      "right": [
+        -51.46,
+        -67.356,
+        53.297,
+        -64.399,
+        -53.22,
+        16.077,
+        -0.599
+      ]
+    },
+    "static_check": "tianji_control state (read-only, motion_authorized=false) before and after the snapshot; max joint change 0.00004 deg; error_raw 0"
+  },
+  "capture": "30 colour frames 848x480 rgb8 (runtime switch) + 30 native depth frames 640x480, depth unit 0.001 m; robot-calibrate rgbd-snapshot; Jetson driver run with a temporary process-local DDS profile",
+  "results": {
+    "distance_to_arm_model_mm": {
+      "left": {
+        "median": 3.46,
+        "p90": 8.45,
+        "p95": 9.19,
+        "depth_points": 33719,
+        "signed_mean": 3.16
+      },
+      "right": {
+        "median": 4.2,
+        "p90": 6.82,
+        "p95": 7.8,
+        "depth_points": 38565,
+        "signed_mean": 3.74
+      }
+    },
+    "icp_camera_correction": {
+      "translation_mm": 5.11,
+      "rotation_deg": 0.53,
+      "translation_mm_color_optical_xyz": [
+        0.38,
+        2.75,
+        4.28
+      ],
+      "applied": false
+    },
+    "leave_one_arm_out_median_mm": {
+      "left": [
+        3.59,
+        6.39
+      ],
+      "right": [
+        4.31,
+        5.21
+      ]
+    },
+    "note": "Correction 5.11 mm is 0.11 mm above the 5 mm used for the first approval; it again does not transfer between arms and is mostly along the optical axis, matching a +3 to +4 mm offset of the measured surface toward the camera seen on both arms at both poses (depth bias or covers thicker than CAD; unverified)."
+  },
+  "contents": {
+    "pose_02/": "rgbd-snapshot output (frames + snapshot.json)",
+    "states.txt": "arm-check state input (sample 3/3 read before the snapshot)",
+    "state_before.txt / state_after.txt": "raw tianji_control state output",
+    "camera_pose.json": "arm-check camera pose input",
+    "result/": "arm-check output: arm_check.json, overlays, depth residual images (input and refined pose)"
+  },
+  "path_note": "Captured under a temporary directory (/tmp/rp-recheck-UtT0Zo) and moved here; input paths inside result/arm_check.json refer to that location, the hashes below are unchanged.",
+  "sha256": {
+    "camera_pose.json": "0e5d14450a49471e6d702e0b33dec7126081478d2c23ccd09dfed82bcea54be8",
+    "pose_02/color_000000.png": "0cf128c674bf03090a196947e192be3c6cde45b9ffb9c971ee35a0085d640b81",
+    "pose_02/color_000001.png": "78579d1dbe1ec3159cd48529f8a2371e1d0ce08261758ac5f44cd93b29ebe905",
+    "pose_02/color_000002.png": "828f7820e25737864b553c458b1da0ae56c0b822460b254ffcf93b91c4758dc6",
+    "pose_02/color_000003.png": "d17f03701b5bdf68b743b09b5b615c2fd962c20713afbeefa93cff56e993f34c",
+    "pose_02/color_000004.png": "c30f85448de57f80e2be1a601697113768a572fe09c3410b3572cc29191c0c3a",
+    "pose_02/color_000005.png": "997143f410c62a86dd68c0c2e791f61d99cff6b6bb3fb8174a39250b30164ec2",
+    "pose_02/color_000006.png": "538c2f56e4ceffdc22a26ce38d457366d359aafad36ca313e236f4392c98d89c",
+    "pose_02/color_000007.png": "f2d94a98e0822652596f75d478b1edad6eb2c36e5e68817402c963e959e1d09f",
+    "pose_02/color_000008.png": "73a20702e280b55c8b83ed3f40f1d2404c32868ddfdea9bfd8e81ca7f7fe862e",
+    "pose_02/color_000009.png": "d8fdb18ead5a3861bfa5dc43017b0c4281f3f1fa8e457172a7e0468b2399708e",
+    "pose_02/color_000010.png": "a15f7becc4aacf6e37092879d8994d4a637da39e6c5234fa6fd91def68d2f408",
+    "pose_02/color_000011.png": "54106391051d3f1dc2230cc90afb85733a72cd547f3989203f725176c1065ff3",
+    "pose_02/color_000012.png": "431e7b85096c4ffbd72a6d1716eb6dfb23ed3912593a62a4efe2f3cf130d85eb",
+    "pose_02/color_000013.png": "a52f95fa180884b4f54ce1427e21ffeede89a90c9a497e6cbbd1e9114eb59a7a",
+    "pose_02/color_000014.png": "ab240730f5fd0dc571ad3e50386736914e7387f8512434a0f7d8afe2e54ac714",
+    "pose_02/color_000015.png": "97529c7948932ccf4fa0b62b0bc88d04a4e32465530edc5c7f24d5e49514f6e7",
+    "pose_02/color_000016.png": "9a172c5957eb8e0fb73de19a76264b088a8a5c1b21009c41b0c444639d8eee37",
+    "pose_02/color_000017.png": "579a6de7de831dc3fbf3d98eb272d941ef39ee1a509e9f7cdba6a2fe5f4d9ac5",
+    "pose_02/color_000018.png": "7184b59a09cc11361f88f0d4880bad9aba25d6f04c081569d6f04274ac8c8aa9",
+    "pose_02/color_000019.png": "e568856d4e77ee07e8b214a812bfdab9a9c649fa6e8280eebb3913fcfd7ca8b0",
+    "pose_02/color_000020.png": "54df95dc5ff9f3444e36b830e078ffb64e1ae16ea1a9ea91f8153f2159d7c6f0",
+    "pose_02/color_000021.png": "36206e36d84254fb60d7b0e265c170365729c0a8d2d1b8a4a858f46808bc8082",
+    "pose_02/color_000022.png": "ba183c552935e3fb173a97dba5e64b6fce98d68ee595805c3f4564cb24c6f2e5",
+    "pose_02/color_000023.png": "0177509e3babbd85c0272bd14b971aae5e2da9e0239b3e85c195c597193a83cc",
+    "pose_02/color_000024.png": "1fb3416bf8655cfd50e508eb607b76824561a01fc2e742d0874455888964d8dd",
+    "pose_02/color_000025.png": "90a247e5b57de76aa5a9b114d8c69c4ac239f8d7082a729ea85c41e6dcdabab3",
+    "pose_02/color_000026.png": "e0e94e068336bdd9c857fe4619a43effddbe6f5f62a576d2b4f8d07889ee823b",
+    "pose_02/color_000027.png": "218a8fe1dc123abe62c096f512c6d9c19e6ae2282e1690e4650afd667b18d164",
+    "pose_02/color_000028.png": "fd1bce2e561651fd7df0cd1955caf07ab3c77d00c47a97ae831b8c58ac1958a7",
+    "pose_02/color_000029.png": "e43bdda6e3ea44c28f856c0961044b51a5e05c0fefb3d0126e43cf4728c2339f",
+    "pose_02/depth_000000.png": "e7ecad919fc0d89dadbcfa65d14701d9b5920d710d931432fe4cf8ace68e8ed7",
+    "pose_02/depth_000001.png": "9135457ab4c42ae529d56eac313cdc02c37094a0edccc1de68d054fa90ef71bd",
+    "pose_02/depth_000002.png": "c568fa95a730197a576d4d43a6398bf9071d1d6cba9062e38f76e31a2c05af91",
+    "pose_02/depth_000003.png": "0cfaa40f2649449b3143b622fa769d1c1ae2152f3bf4708ae9223b66258b2017",
+    "pose_02/depth_000004.png": "a9f042b40f2064939dfc31f217a8bb0e23dcb628766c2f6cc55fc7ac5a372e7b",
+    "pose_02/depth_000005.png": "571ac4b978bfd6906268d1943895a3e882146c58cdf4e9db480e5071eba47dd6",
+    "pose_02/depth_000006.png": "03d6de6dc79c5ab780066e0e8073837bc59d471bd0af765f7e033249f6bdcaa4",
+    "pose_02/depth_000007.png": "f7ed8ba671231b7760e5fded61a3119b3129f00e8ed6cdcbcc66c1cd21e231f2",
+    "pose_02/depth_000008.png": "8fe43f2fc04c8b880a1edbb5d196d94cf90965cca69386e8f6e960be32e586cd",
+    "pose_02/depth_000009.png": "cae2bba4a7ee86c5a698dfa51f43e6e95b38ee32f43c620877711d0be93ab75d",
+    "pose_02/depth_000010.png": "494ac1fc14d7786dbec9ddff8521e4357594a232965d993c8a57655410b49702",
+    "pose_02/depth_000011.png": "ffc072378412ad3f1ab45aad6e1430ba5b8c54fb9d6a52798229647d364147a8",
+    "pose_02/depth_000012.png": "02a9e16fc3261439b591f5dec07df7b3137d5ee25825916069f9feabafdcfcdd",
+    "pose_02/depth_000013.png": "8609c1aa21b8051a8b7d4c1ee63d628c12b68efadcc1921b4f962ac9dd315958",
+    "pose_02/depth_000014.png": "e58589a8fc1a2de40e56fe00575fa82303982d1e016e970162f40f773c6525ce",
+    "pose_02/depth_000015.png": "40840e49b44ba2d6910c2d6ac5bd481e920ec68938b93f1209edb4c82916510e",
+    "pose_02/depth_000016.png": "b57e35d888ae2b22bb9a73b5f51caac6a3453b254d6ce88da9f7ac01e3e268fd",
+    "pose_02/depth_000017.png": "65597598978236b82f22dd25e6146999142908dcc3dc1e39d719eb0674f54155",
+    "pose_02/depth_000018.png": "f32eddfcbedda89485ae6681bc83b3b810d70d4a0e035ee9f21bd75b8e691ec6",
+    "pose_02/depth_000019.png": "f52d56efebac7e40ae9fee922c022de7ed49bc9fbb4ef9782af7aef1868c8729",
+    "pose_02/depth_000020.png": "e7d3b154b818c267f4e5bd5e43d5de46cdccef51259677565251dffbbe260504",
+    "pose_02/depth_000021.png": "4512f447ab683786980abf542e2bdec395446f8626017a36d9d53bcfc4ce105c",
+    "pose_02/depth_000022.png": "690ac98eb79b0c5ac484d3c9bf0a3ea81b7b30624019aa4aae04f6e8c54037d1",
+    "pose_02/depth_000023.png": "bd0d2b4423f2e24cdc959bc5984b145f836792c27cf7881733fcf9cd31931c86",
+    "pose_02/depth_000024.png": "1061702614fac2103b043fed114a209387c508781c3a2aa292a2db5fd9768738",
+    "pose_02/depth_000025.png": "279d84f435f3bbf6d767260f3667cd00b303d53d69d5650dcf02e56f70a93a54",
+    "pose_02/depth_000026.png": "a9fd60674a7408eb942b7dcc3bc5b173e9f42edba2bdc03464d83c9f4449d139",
+    "pose_02/depth_000027.png": "70f8fb505dc9c6cb2f154c1d58c6d84e5008c731f3a5a283eb992a99d0875bc5",
+    "pose_02/depth_000028.png": "c3b63415f5b1616d2b79eb6d587cc77614a8b5a6fa3de9f74d3b23d9e793e179",
+    "pose_02/depth_000029.png": "32d5e7ef6f23b1b9a9a1687f6cf654eb41952d8601f09a8ba9468fe72034a50e",
+    "pose_02/snapshot.json": "4fb4c0af5e727e01514ed63b485ac36c3b3850eb9c8db54cbb4996457f00e929",
+    "result/arm_check.json": "145a11462db45423ad455532e5759ee35ecbd1d5e91dd48ca089712baa2c236a",
+    "result/pose_02_depth_residual.png": "a03f9eecffdb7be2fdd3ed7af2dec6f739a6d221dd0327178a3b1a332011f396",
+    "result/pose_02_depth_residual_refined.png": "80eacd303e3347d534fe4fac56bc3fc30096cb4316cde6b66e2bf9dc48e3e433",
+    "result/pose_02_overlay.png": "5d6ac1cc04d24993ed54ee39bb06e6ddcc24915d4dd67b14ef69598e33b1f0ed",
+    "result/pose_02_overlay_refined.png": "4fc151be4f6635578e6a828af299f1f5e23b2ab350ecbb003fc4f7917cd8db1c",
+    "state_after.txt": "a58ee3eb890d043626c8121bede4fc832a2a96b2a1c12a2141f9ecb12be4d41a",
+    "state_before.txt": "551c6ff4b93b6025a5f8895608d3b6abddf5abc41f619d3d40bd28f21fb712d8",
+    "states.txt": "5524310f615c49b8e4db4281fae7ad6af2aac5b893d9ea162c9f3dc7c25d6fe8"
+  }
+}

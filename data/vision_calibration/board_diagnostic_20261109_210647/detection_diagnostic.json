@@ -1,0 +1,210 @@
+{
+  "status": "diagnostic_only_board_specification_unconfirmed",
+  "opencv_version": "4.5.4",
+  "board_label_reported_by_operator": "Q12-12x9",
+  "measured_spacing_m": null,
+  "note": "Candidate detector attempts are not identification of physical board. Detection failure does not establish board absence or camera fault.",
+  "frames": [
+    {
+      "image": "color_00.png",
+      "tests": [
+        {
+          "detector": "aruco",
+          "dictionary": "DICT_6X6_250",
+          "ids": []
+        },
+        {
+          "detector": "aruco",
+          "dictionary": "DICT_APRILTAG_36h11",
+          "ids": []
+        },
+        {
+          "detector": "chessboard_sb",
+          "inner_corners": [
+            11,
+            8
+          ],
+          "found": true
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            11,
+            8
+          ],
+          "inverted": false,
+          "found": false
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            11,
+            8
+          ],
+          "inverted": true,
+          "found": false
+        },
+        {
+          "detector": "chessboard_sb",
+          "inner_corners": [
+            12,
+            9
+          ],
+          "found": false
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            12,
+            9
+          ],
+          "inverted": false,
+          "found": false
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            12,
+            9
+          ],
+          "inverted": true,
+          "found": false
+        }
+      ]
+    },
+    {
+      "image": "color_01.png",
+      "tests": [
+        {
+          "detector": "aruco",
+          "dictionary": "DICT_6X6_250",
+          "ids": []
+        },
+        {
+          "detector": "aruco",
+          "dictionary": "DICT_APRILTAG_36h11",
+          "ids": []
+        },
+        {
+          "detector": "chessboard_sb",
+          "inner_corners": [
+            11,
+            8
+          ],
+          "found": true
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            11,
+            8
+          ],
+          "inverted": false,
+          "found": false
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            11,
+            8
+          ],
+          "inverted": true,
+          "found": false
+        },
+        {
+          "detector": "chessboard_sb",
+          "inner_corners": [
+            12,
+            9
+          ],
+          "found": false
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            12,
+            9
+          ],
+          "inverted": false,
+          "found": false
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            12,
+            9
+          ],
+          "inverted": true,
+          "found": false
+        }
+      ]
+    },
+    {
+      "image": "color_02.png",
+      "tests": [
+        {
+          "detector": "aruco",
+          "dictionary": "DICT_6X6_250",
+          "ids": []
+        },
+        {
+          "detector": "aruco",
+          "dictionary": "DICT_APRILTAG_36h11",
+          "ids": []
+        },
+        {
+          "detector": "chessboard_sb",
+          "inner_corners": [
+            11,
+            8
+          ],
+          "found": true
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            11,
+            8
+          ],
+          "inverted": false,
+          "found": false
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            11,
+            8
+          ],
+          "inverted": true,
+          "found": false
+        },
+        {
+          "detector": "chessboard_sb",
+          "inner_corners": [
+            12,
+            9
+          ],
+          "found": false
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            12,
+            9
+          ],
+          "inverted": false,
+          "found": false
+        },
+        {
+          "detector": "symmetric_circles",
+          "centers": [
+            12,
+            9
+          ],
+          "inverted": true,
+          "found": false
+        }
+      ]
+    }
+  ]
+}

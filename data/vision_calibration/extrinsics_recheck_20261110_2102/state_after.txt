@@ -1,0 +1,27 @@
+Config: /tmp/rp-recheck-UtT0Zo/robot.readonly.json
+SDK: /home/daisy/regrind-vision-deploy/packages/tianji_control/.sdk/libMarvinSDK.so
+Robot IP: 6.6.7.190
+Motion settings are unused by these commands; arm bounds are NOT validated.
+Read-only: no enable, disable, fault clear, or targets. Release is NOT a stop.
+Counters compare displayed snapshots: first/repeated do not establish freshness; advanced is only observed progression, not controller time or motion readiness. Regressed may be wrap/restart; no inference is made.
+Native calls have no interruptible Python timeout; Ctrl-C cleanup waits for Python control.
+sample=1/3 arm=left frame=301204 counter=first mode_raw=0 commanded_state_raw=-1 error_raw=0 position_degrees=[51.458251953125, -67.35466003417969, -53.29464340209961, -64.39990997314453, 53.2180290222168, 16.08392333984375, 0.5987960696220398]
+sample=1/3 arm=right frame=301204 counter=first mode_raw=0 commanded_state_raw=-1 error_raw=0 position_degrees=[-51.460243225097656, -67.35552978515625, 53.29684066772461, -64.39947509765625, -53.220191955566406, 16.07679557800293, -0.5986312627792358]
+sample=2/3 arm=left frame=301215 counter=advanced mode_raw=0 commanded_state_raw=-1 error_raw=0 position_degrees=[51.45827102661133, -67.35465240478516, -53.29466247558594, -64.39989471435547, 53.218021392822266, 16.08390235900879, 0.598802924156189]
+sample=2/3 arm=right frame=301215 counter=advanced mode_raw=0 commanded_state_raw=-1 error_raw=0 position_degrees=[-51.46022033691406, -67.35552215576172, 53.29685974121094, -64.3994369506836, -53.22016906738281, 16.0767879486084, -0.5986106991767883]
+sample=3/3 arm=left frame=301226 counter=advanced mode_raw=0 commanded_state_raw=-1 error_raw=0 position_degrees=[51.45827865600586, -67.35467529296875, -53.29466247558594, -64.39990234375, 53.21803283691406, 16.083881378173828, 0.5987823605537415]
+sample=3/3 arm=right frame=301226 counter=advanced mode_raw=0 commanded_state_raw=-1 error_raw=0 position_degrees=[-51.46023178100586, -67.35551452636719, 53.29685592651367, -64.39949035644531, -53.22016143798828, 16.07679557800293, -0.5986038446426392]
+Communication released; neither arm was disabled by this CLI.
+[Marvin SDK]: Get int parameter: VERSION, value=100343009
+system version:100343009
+[Marvin SDK]: Get int parameter: VERSION, value=100343009
+system version:100343009
+[Marvin SDK]: Get int parameter: VERSION, value=100343009
+system version:100343009
+[Marvin SDK]: Get int parameter: VERSION, value=100343009
+system version:100343009
+[Marvin SDK]: Get int parameter: VERSION, value=100343009
+system version:100343009
+[Marvin SDK]: Robot connected  IP=6.6.7.190
+[Marvin SDK]: Get int parameter: VERSION, value=100343009
+[Marvin SDK]: Robot released

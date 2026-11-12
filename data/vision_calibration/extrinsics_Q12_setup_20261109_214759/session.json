@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "fixed_camera_checkerboard_session",
+  "config": {
+    "mode": "known_board",
+    "fixed_camera": false,
+    "frames": {
+      "base": "base",
+      "color": "d435_color_optical_frame",
+      "board": "board",
+      "ee": "end_effector"
+    },
+    "board": {
+      "squares_x": 12,
+      "squares_y": 9,
+      "square_m": 0.02,
+      "pattern_mm": [
+        240,
+        180
+      ],
+      "plate_mm": [
+        290,
+        230
+      ],
+      "thickness_mm": 3.2,
+      "origin": "first_inner_corner; z=0_printed_surface; no_thickness_offset",
+      "scale_confirmed": true,
+      "measurement_record": "/home/daisy/regrind-vision-deploy/data/vision_calibration/boards/Q12-12x9/specification.json — user confirmed 20 mm; instrument/uncertainty not supplied"
+    },
+    "raw_model_confirmed": false,
+    "profile_record": "",
+    "thresholds": {
+      "translation_mm": null,
+      "rotation_deg": null,
+      "reprojection_px": null,
+      "confirmed": false,
+      "record": ""
+    }
+  },
+  "samples": [],
+  "split_freeze": null,
+  "input_sha256": "86f7dbba96e6bd15d04214ac2d8cadcc6024a5ac613eb5396e71bd4d6c1e75d1"
+}

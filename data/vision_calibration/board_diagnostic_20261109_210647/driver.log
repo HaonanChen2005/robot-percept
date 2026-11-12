@@ -1,0 +1,67 @@
+PROFILE /home/nvidia/Workspace/tianji-wuji-retargeting/config/dds_robot_onboard.xml
+[INFO] [launch]: All log files can be found below /home/nvidia/Workspace/tianji-wuji-retargeting/.runtime/ros/log/2026-11-09-21-06-49-699869-vision-322155
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [realsense2_camera_node-1]: process started with pid [322168]
+[INFO] [d435_preview.py-2]: process started with pid [322171]
+[realsense2_camera_node-1] [INFO] [1794229610.240082950] [cameras.d435]: RealSense ROS v4.58.4
+[realsense2_camera_node-1] [INFO] [1794229610.240342894] [cameras.d435]: Built with LibRealSense v2.58.4
+[realsense2_camera_node-1] [INFO] [1794229610.240367125] [cameras.d435]: Running with LibRealSense v2.58.3
+[realsense2_camera_node-1] [WARN] [1794229610.240382874] [cameras.d435]: ***************************************************
+[realsense2_camera_node-1] [WARN] [1794229610.240393949] [cameras.d435]: ** running with a different librealsense version **
+[realsense2_camera_node-1] [WARN] [1794229610.240402079] [cameras.d435]: ** than the one the wrapper was compiled with!   **
+[realsense2_camera_node-1] [WARN] [1794229610.240409473] [cameras.d435]: ***************************************************
+[realsense2_camera_node-1]  09/11 21:06:50,241 WARNING [281472439871648] (context.cpp:41) No valid configuration file found at : /home/nvidia/Workspace/tianji-wuji-retargeting/.runtime/sdk-home/.realsense-config.json loading defaults
+[realsense2_camera_node-1] [INFO] [1794229610.414195216] [cameras.d435]: Device with serial number 348122072721 was found.
+[realsense2_camera_node-1] 
+[realsense2_camera_node-1] [INFO] [1794229610.414412333] [cameras.d435]: Device with physical ID /sys/devices/platform/bus@0/14180000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0/usb4/4-1/4-1:1.0/video4linux/video8 was found.
+[realsense2_camera_node-1] [INFO] [1794229610.414462619] [cameras.d435]: Device with name RealSense D435 was found.
+[realsense2_camera_node-1] [INFO] [1794229610.415269212] [cameras.d435]: Device with port number 4-1 was found.
+[realsense2_camera_node-1] [INFO] [1794229610.415333006] [cameras.d435]: Device USB type: 3.2
+[realsense2_camera_node-1] [INFO] [1794229610.415382139] [cameras.d435]: Starting device RealSense D435 (Product ID: 0x0B07)
+[realsense2_camera_node-1] [INFO] [1794229610.415615292] [cameras.d435]: getParameters...
+[realsense2_camera_node-1] [INFO] [1794229610.416730612] [cameras.d435]: JSON file is not provided
+[realsense2_camera_node-1] [INFO] [1794229610.416808362] [cameras.d435]: Device Name: RealSense D435
+[realsense2_camera_node-1] [INFO] [1794229610.416846964] [cameras.d435]: Device Serial No: 348122072721
+[realsense2_camera_node-1] [INFO] [1794229610.416872892] [cameras.d435]: Device physical port: /sys/devices/platform/bus@0/14180000.pcie/pci0000:00/0000:00:00.0/0000:01:00.0/usb4/4-1/4-1:1.0/video4linux/video8
+[realsense2_camera_node-1] [INFO] [1794229610.416899363] [cameras.d435]: Device FW version: 5.15.1.55
+[realsense2_camera_node-1] [INFO] [1794229610.416924650] [cameras.d435]: Device Product ID: 0x0B07
+[realsense2_camera_node-1] [INFO] [1794229610.416946992] [cameras.d435]: Sync Mode: Off
+[realsense2_camera_node-1] [WARN] [1794229610.636009506] [cameras.d435]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1794229610.636980977] [cameras.d435]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1794229610.645202089] [cameras.d435]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [WARN] [1794229610.646151666] [cameras.d435]: re-enable the stream for the change to take effect.
+[realsense2_camera_node-1] [INFO] [1794229610.651230428] [cameras.d435]: Stopping Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1794229610.651469311] [cameras.d435]: Stopping Sensor: RGB Camera
+[realsense2_camera_node-1] [INFO] [1794229610.666268996] [cameras.d435]: Starting Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1794229610.676577698] [cameras.d435]: Open profile: stream_type: Depth(0), Format: Z16, Width: 640, Height: 480, FPS: 30
+[realsense2_camera_node-1] [INFO] [1794229610.695131423] [cameras.d435]: Starting Sensor: RGB Camera
+[realsense2_camera_node-1] [INFO] [1794229610.703417897] [cameras.d435]: Open profile: stream_type: Color(0), Format: RGB8, Width: 640, Height: 480, FPS: 30
+[realsense2_camera_node-1] [INFO] [1794229610.716367273] [cameras.d435]: RealSense Node Is Up!
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [d435_preview.py-2]: sending signal 'SIGINT' to process[d435_preview.py-2]
+[INFO] [realsense2_camera_node-1]: sending signal 'SIGINT' to process[realsense2_camera_node-1]
+[realsense2_camera_node-1] [INFO] [1794229635.286681676] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[realsense2_camera_node-1] [INFO] [1794229635.287374492] [cameras.d435]: Stop Sensor: Depth Module
+[realsense2_camera_node-1] [INFO] [1794229635.287436620] [cameras.d435]: Close Sensor. 
+[d435_preview.py-2] Traceback (most recent call last):
+[d435_preview.py-2]   File "/home/nvidia/Workspace/tianji-wuji-retargeting/install_robot_onboard/camera_bringup/lib/camera_bringup/d435_preview.py", line 80, in <module>
+[realsense2_camera_node-1] [INFO] [1794229635.293581063] [cameras.d435]: Close Sensor - Done. 
+[realsense2_camera_node-1] [INFO] [1794229635.293628467] [cameras.d435]: Stop Sensor: RGB Camera
+[realsense2_camera_node-1] [INFO] [1794229635.293640887] [cameras.d435]: Close Sensor. 
+[d435_preview.py-2]     main()
+[d435_preview.py-2]   File "/home/nvidia/Workspace/tianji-wuji-retargeting/install_robot_onboard/camera_bringup/lib/camera_bringup/d435_preview.py", line 74, in main
+[d435_preview.py-2]     node.destroy_node()
+[d435_preview.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1691, in destroy_node
+[d435_preview.py-2]     self.destroy_service(self._services[0])
+[d435_preview.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1615, in destroy_service
+[d435_preview.py-2]     service.destroy()
+[d435_preview.py-2]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/service.py", line 93, in destroy
+[d435_preview.py-2]     self.__service.destroy_when_not_in_use()
+[d435_preview.py-2] KeyboardInterrupt
+[realsense2_camera_node-1] [INFO] [1794229635.297050106] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [d435_preview.py-2]: process has died [pid 322171, exit code -2, cmd '/home/nvidia/Workspace/tianji-wuji-retargeting/install_robot_onboard/camera_bringup/lib/camera_bringup/d435_preview.py --ros-args'].
+[realsense2_camera_node-1] [INFO] [1794229636.201981629] [cameras.d435]: Close Sensor - Done. 
+[INFO] [realsense2_camera_node-1]: process has finished cleanly [pid 322168]
+CAMERA_PROCESSES_AFTER []
+
+STDERR:

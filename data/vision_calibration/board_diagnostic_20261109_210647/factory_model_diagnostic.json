@@ -1,0 +1,127 @@
+{
+  "status": "diagnostic_only_not_calibration_acceptance",
+  "opencv_version": "4.5.4",
+  "board_specification": "data/vision_calibration/boards/Q12-12x9/specification.json",
+  "board_specification_sha256": "66f5d7e923dae8038e68da223705b4b740d4aa9542f16a042fb7588a38e80ca4",
+  "snapshot_manifest_sha256": "4eab936cae9b2b685cec9a10670edf53f7965fe198708d57c00933ca52cfc7ce",
+  "frames": [
+    {
+      "image": "color_00.png",
+      "sha256": "71aa2db94519915c9fffe351587319d36fbb8caced5155a29955613b5986cc6e",
+      "detected": true,
+      "camera_model_source": "exact-message-matched ROS CameraInfo, interpreted as reported plumb_bob",
+      "intrinsics_refitted": false,
+      "k": [
+        [
+          603.64599609375,
+          0.0,
+          326.9300537109375
+        ],
+        [
+          0.0,
+          603.3624267578125,
+          245.46713256835938
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "d": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "corners": 88,
+      "reprojection_rms_px": 0.3833575438765962,
+      "reprojection_max_px": 0.9745943801991127,
+      "inner_corner_hull_fraction": 0.07303146876576344,
+      "pose_usage": "Nuisance pose fitted only to compute residual; not published as calibrated extrinsics",
+      "overlay": "color_00_factory_projection.png"
+    },
+    {
+      "image": "color_01.png",
+      "sha256": "fa0703a2fee5538efb0d7d6cb7f7f843384fb96387020f7e8a6d207cc0374dc0",
+      "detected": true,
+      "camera_model_source": "exact-message-matched ROS CameraInfo, interpreted as reported plumb_bob",
+      "intrinsics_refitted": false,
+      "k": [
+        [
+          603.64599609375,
+          0.0,
+          326.9300537109375
+        ],
+        [
+          0.0,
+          603.3624267578125,
+          245.46713256835938
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "d": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "corners": 88,
+      "reprojection_rms_px": 0.3870415906761647,
+      "reprojection_max_px": 1.0011518573237783,
+      "inner_corner_hull_fraction": 0.07301598434244548,
+      "pose_usage": "Nuisance pose fitted only to compute residual; not published as calibrated extrinsics",
+      "overlay": "color_01_factory_projection.png"
+    },
+    {
+      "image": "color_02.png",
+      "sha256": "6649a6c9a250144125f39e612d54f6f0eb97a35107da1244385ca59122f3a505",
+      "detected": true,
+      "camera_model_source": "exact-message-matched ROS CameraInfo, interpreted as reported plumb_bob",
+      "intrinsics_refitted": false,
+      "k": [
+        [
+          603.64599609375,
+          0.0,
+          326.9300537109375
+        ],
+        [
+          0.0,
+          603.3624267578125,
+          245.46713256835938
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "d": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "corners": 88,
+      "reprojection_rms_px": 0.3739705183090758,
+      "reprojection_max_px": 0.9313553709770298,
+      "inner_corner_hull_fraction": 0.07298834729208427,
+      "pose_usage": "Nuisance pose fitted only to compute residual; not published as calibrated extrinsics",
+      "overlay": "color_02_factory_projection.png"
+    }
+  ],
+  "limitations": [
+    "Three near-identical views from one static setup, not independent calibration or heldout data.",
+    "Specified 20 mm spacing is not independently measured; reprojection cannot validate metric board scale.",
+    "Plain checkerboard corner orientation and planar pose ambiguity are not resolved for robot extrinsics.",
+    "Only local image coverage was tested; no camera-wide intrinsic accuracy, native-depth registration, or robot transform validation.",
+    "No factory intrinsics, driver, target loader, or hardware configuration changed."
+  ]
+}

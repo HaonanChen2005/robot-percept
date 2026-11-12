@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "kind": "fixed_camera_checkerboard_session",
+  "config": {
+    "mode": "eye_to_hand",
+    "fixed_camera": false,
+    "frames": {
+      "base": "base_link",
+      "color": "d435_color_optical_frame",
+      "board": "board",
+      "ee": "Link7_R"
+    },
+    "board": {
+      "squares_x": 12,
+      "squares_y": 9,
+      "square_m": 0.02,
+      "pattern_mm": [
+        240,
+        180
+      ],
+      "plate_mm": [
+        290,
+        230
+      ],
+      "thickness_mm": 3.2,
+      "origin": "first_inner_corner; z=0_printed_surface; no_thickness_offset",
+      "scale_confirmed": true,
+      "measurement_record": "config/boards/dfoptix_q12-290-20.json; 20 mm user-confirmed"
+    },
+    "raw_model_confirmed": true,
+    "profile_record": "D435 SN 348122072721; 848x480@30 rgb8; raw plumb_bob D=0; no ROI/binning; depth not aligned",
+    "thresholds": {
+      "translation_mm": null,
+      "rotation_deg": null,
+      "reprojection_px": null,
+      "confirmed": false,
+      "record": ""
+    }
+  },
+  "samples": [],
+  "split_freeze": null,
+  "input_sha256": "3f2798a227a331b473218e564330b8dd0d0ac1b5555890b408329879429701a1"
+}

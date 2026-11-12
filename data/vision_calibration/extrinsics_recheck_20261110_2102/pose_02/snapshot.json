@@ -1,0 +1,5035 @@
+{
+  "schema_version": 1,
+  "status": "diagnostic_snapshot_not_calibration",
+  "topics": {
+    "color": [
+      "/cameras/d435/color/image_raw",
+      "/cameras/d435/color/camera_info"
+    ],
+    "depth": [
+      "/cameras/d435/depth/image_rect_raw",
+      "/cameras/d435/depth/camera_info"
+    ],
+    "tf_static": "/tf_static"
+  },
+  "depth_unit_m": 0.001,
+  "frames_requested_per_stream": 30,
+  "provenance": {
+    "camera_serial": "348122072721",
+    "profile_record": "D435 SN 348122072721; color 848x480@30 rgb8 (runtime switch), native depth 640x480@30 16UC1; depth unit 0.001 m (realsense-ros 16UC1 convention); re-check of the approved extrinsic 2026-11-10",
+    "identity_source": "operator_confirmed_not_verified_by_subscriber"
+  },
+  "clock_note": "Independent streams; source stamps and host receipt clocks do not prove synchronization",
+  "streams": {
+    "color": [
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 202735352
+          },
+          "stamp_ns": 1794315753202735352,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753392520591,
+        "receipt_monotonic_ns": 3131858850072485,
+        "file": "color_000000.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 202735352
+            },
+            "stamp_ns": 1794315753202735352,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753392721725,
+          "receipt_monotonic_ns": 3131858850273301,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 236092041
+          },
+          "stamp_ns": 1794315753236092041,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753500943929,
+        "receipt_monotonic_ns": 3131858958497028,
+        "file": "color_000001.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 236092041
+            },
+            "stamp_ns": 1794315753236092041,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753501197686,
+          "receipt_monotonic_ns": 3131858958749275,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 269448486
+          },
+          "stamp_ns": 1794315753269448486,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753513863942,
+        "receipt_monotonic_ns": 3131858971415566,
+        "file": "color_000002.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 269448486
+            },
+            "stamp_ns": 1794315753269448486,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753513935026,
+          "receipt_monotonic_ns": 3131858971486566,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 302805176
+          },
+          "stamp_ns": 1794315753302805176,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753526059711,
+        "receipt_monotonic_ns": 3131858983611391,
+        "file": "color_000003.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 302805176
+            },
+            "stamp_ns": 1794315753302805176,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753526127893,
+          "receipt_monotonic_ns": 3131858983679452,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 336161865
+          },
+          "stamp_ns": 1794315753336161865,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753538642914,
+        "receipt_monotonic_ns": 3131858996194590,
+        "file": "color_000004.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 336161865
+            },
+            "stamp_ns": 1794315753336161865,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753538722326,
+          "receipt_monotonic_ns": 3131858996273885,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 369518555
+          },
+          "stamp_ns": 1794315753369518555,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753560394349,
+        "receipt_monotonic_ns": 3131859017946067,
+        "file": "color_000005.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 369518555
+            },
+            "stamp_ns": 1794315753369518555,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753560553444,
+          "receipt_monotonic_ns": 3131859018104987,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 402875000
+          },
+          "stamp_ns": 1794315753402875000,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753594826427,
+        "receipt_monotonic_ns": 3131859052378777,
+        "file": "color_000006.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 402875000
+            },
+            "stamp_ns": 1794315753402875000,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753595218714,
+          "receipt_monotonic_ns": 3131859052770421,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 436231689
+          },
+          "stamp_ns": 1794315753436231689,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753628913988,
+        "receipt_monotonic_ns": 3131859086466441,
+        "file": "color_000007.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 436231689
+            },
+            "stamp_ns": 1794315753436231689,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753629307809,
+          "receipt_monotonic_ns": 3131859086859544,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 469588379
+          },
+          "stamp_ns": 1794315753469588379,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753662074844,
+        "receipt_monotonic_ns": 3131859119630935,
+        "file": "color_000008.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 469588379
+            },
+            "stamp_ns": 1794315753469588379,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753662400152,
+          "receipt_monotonic_ns": 3131859119951770,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 502944824
+          },
+          "stamp_ns": 1794315753502944824,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753695559091,
+        "receipt_monotonic_ns": 3131859153112229,
+        "file": "color_000009.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 502944824
+            },
+            "stamp_ns": 1794315753502944824,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753695865942,
+          "receipt_monotonic_ns": 3131859153417511,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 536301514
+          },
+          "stamp_ns": 1794315753536301514,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753729288088,
+        "receipt_monotonic_ns": 3131859186840270,
+        "file": "color_000010.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 536301514
+            },
+            "stamp_ns": 1794315753536301514,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753729844813,
+          "receipt_monotonic_ns": 3131859187396690,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 569658691
+          },
+          "stamp_ns": 1794315753569658691,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753761557617,
+        "receipt_monotonic_ns": 3131859219109801,
+        "file": "color_000011.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 569658691
+            },
+            "stamp_ns": 1794315753569658691,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753761926847,
+          "receipt_monotonic_ns": 3131859219478581,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 603016113
+          },
+          "stamp_ns": 1794315753603016113,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753795607489,
+        "receipt_monotonic_ns": 3131859253160054,
+        "file": "color_000012.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 603016113
+            },
+            "stamp_ns": 1794315753603016113,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753795949805,
+          "receipt_monotonic_ns": 3131859253501527,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 636373291
+          },
+          "stamp_ns": 1794315753636373291,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753829033945,
+        "receipt_monotonic_ns": 3131859286586514,
+        "file": "color_000013.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 636373291
+            },
+            "stamp_ns": 1794315753636373291,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753829284821,
+          "receipt_monotonic_ns": 3131859286836428,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 669730469
+          },
+          "stamp_ns": 1794315753669730469,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753862072316,
+        "receipt_monotonic_ns": 3131859319624193,
+        "file": "color_000014.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 669730469
+            },
+            "stamp_ns": 1794315753669730469,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753862314118,
+          "receipt_monotonic_ns": 3131859319865685,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 703087891
+          },
+          "stamp_ns": 1794315753703087891,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753906897810,
+        "receipt_monotonic_ns": 3131859364449584,
+        "file": "color_000015.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 703087891
+            },
+            "stamp_ns": 1794315753703087891,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753907016053,
+          "receipt_monotonic_ns": 3131859364567719,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 736445068
+          },
+          "stamp_ns": 1794315753736445068,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753929109549,
+        "receipt_monotonic_ns": 3131859386661393,
+        "file": "color_000016.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 736445068
+            },
+            "stamp_ns": 1794315753736445068,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753929368219,
+          "receipt_monotonic_ns": 3131859386919881,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 769802246
+          },
+          "stamp_ns": 1794315753769802246,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753960885389,
+        "receipt_monotonic_ns": 3131859418438098,
+        "file": "color_000017.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 769802246
+            },
+            "stamp_ns": 1794315753769802246,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753961227708,
+          "receipt_monotonic_ns": 3131859418779432,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 803159424
+          },
+          "stamp_ns": 1794315753803159424,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753998017837,
+        "receipt_monotonic_ns": 3131859455571302,
+        "file": "color_000018.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 803159424
+            },
+            "stamp_ns": 1794315753803159424,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753998393302,
+          "receipt_monotonic_ns": 3131859455944849,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 836516846
+          },
+          "stamp_ns": 1794315753836516846,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754029063645,
+        "receipt_monotonic_ns": 3131859486616127,
+        "file": "color_000019.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 836516846
+            },
+            "stamp_ns": 1794315753836516846,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754029382917,
+          "receipt_monotonic_ns": 3131859486934492,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 869874023
+          },
+          "stamp_ns": 1794315753869874023,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754062307290,
+        "receipt_monotonic_ns": 3131859519859966,
+        "file": "color_000020.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 869874023
+            },
+            "stamp_ns": 1794315753869874023,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754062668002,
+          "receipt_monotonic_ns": 3131859520219673,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 903231201
+          },
+          "stamp_ns": 1794315753903231201,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754095232811,
+        "receipt_monotonic_ns": 3131859552785272,
+        "file": "color_000021.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 903231201
+            },
+            "stamp_ns": 1794315753903231201,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754095700192,
+          "receipt_monotonic_ns": 3131859553251957,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 936588623
+          },
+          "stamp_ns": 1794315753936588623,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754137869644,
+        "receipt_monotonic_ns": 3131859595421365,
+        "file": "color_000022.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 936588623
+            },
+            "stamp_ns": 1794315753936588623,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754137969524,
+          "receipt_monotonic_ns": 3131859595521165,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 969945801
+          },
+          "stamp_ns": 1794315753969945801,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754162133672,
+        "receipt_monotonic_ns": 3131859619685742,
+        "file": "color_000023.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 969945801
+            },
+            "stamp_ns": 1794315753969945801,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754162493632,
+          "receipt_monotonic_ns": 3131859620045326,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 3302979
+          },
+          "stamp_ns": 1794315754003302979,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754195901129,
+        "receipt_monotonic_ns": 3131859653453167,
+        "file": "color_000024.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 3302979
+            },
+            "stamp_ns": 1794315754003302979,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754196257492,
+          "receipt_monotonic_ns": 3131859653809175,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 36660400
+          },
+          "stamp_ns": 1794315754036660400,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754228453519,
+        "receipt_monotonic_ns": 3131859686005725,
+        "file": "color_000025.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 36660400
+            },
+            "stamp_ns": 1794315754036660400,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754228756847,
+          "receipt_monotonic_ns": 3131859686308523,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 70017578
+          },
+          "stamp_ns": 1794315754070017578,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754261840608,
+        "receipt_monotonic_ns": 3131859719393098,
+        "file": "color_000026.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 70017578
+            },
+            "stamp_ns": 1794315754070017578,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754262128678,
+          "receipt_monotonic_ns": 3131859719680235,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 103374756
+          },
+          "stamp_ns": 1794315754103374756,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754295258646,
+        "receipt_monotonic_ns": 3131859752811090,
+        "file": "color_000027.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 103374756
+            },
+            "stamp_ns": 1794315754103374756,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754295612591,
+          "receipt_monotonic_ns": 3131859753164298,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 136731934
+          },
+          "stamp_ns": 1794315754136731934,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754328007026,
+        "receipt_monotonic_ns": 3131859785559051,
+        "file": "color_000028.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 136731934
+            },
+            "stamp_ns": 1794315754136731934,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754328341777,
+          "receipt_monotonic_ns": 3131859785893598,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 170089355
+          },
+          "stamp_ns": 1794315754170089355,
+          "frame_id": "d435_color_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754362795258,
+        "receipt_monotonic_ns": 3131859820347339,
+        "file": "color_000029.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 170089355
+            },
+            "stamp_ns": 1794315754170089355,
+            "frame_id": "d435_color_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754363150716,
+          "receipt_monotonic_ns": 3131859820702437,
+          "width": 848,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            603.6459350585938,
+            0.0,
+            430.9300231933594,
+            0.0,
+            0.0,
+            603.3624267578125,
+            245.46713256835938,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "rgb8",
+        "stored_encoding": "bgr8"
+      }
+    ],
+    "depth": [
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 236074951
+          },
+          "stamp_ns": 1794315753236074951,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753509643016,
+        "receipt_monotonic_ns": 3131858967194793,
+        "file": "depth_000000.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 236074951
+            },
+            "stamp_ns": 1794315753236074951,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753509730258,
+          "receipt_monotonic_ns": 3131858967281810,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 269431641
+          },
+          "stamp_ns": 1794315753269431641,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753522083810,
+        "receipt_monotonic_ns": 3131858979635443,
+        "file": "depth_000001.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 269431641
+            },
+            "stamp_ns": 1794315753269431641,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753522149921,
+          "receipt_monotonic_ns": 3131858979701446,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 302788330
+          },
+          "stamp_ns": 1794315753302788330,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753534336334,
+        "receipt_monotonic_ns": 3131858991888128,
+        "file": "depth_000002.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 302788330
+            },
+            "stamp_ns": 1794315753302788330,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753534422483,
+          "receipt_monotonic_ns": 3131858991974029,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 336144775
+          },
+          "stamp_ns": 1794315753336144775,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753546855415,
+        "receipt_monotonic_ns": 3131859004407070,
+        "file": "depth_000003.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 336144775
+            },
+            "stamp_ns": 1794315753336144775,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753546925479,
+          "receipt_monotonic_ns": 3131859004477049,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 369501465
+          },
+          "stamp_ns": 1794315753369501465,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753550424434,
+        "receipt_monotonic_ns": 3131859007976057,
+        "file": "depth_000004.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 369501465
+            },
+            "stamp_ns": 1794315753369501465,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753550494496,
+          "receipt_monotonic_ns": 3131859008046057,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 402858154
+          },
+          "stamp_ns": 1794315753402858154,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753568749158,
+        "receipt_monotonic_ns": 3131859026301297,
+        "file": "depth_000005.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 402858154
+            },
+            "stamp_ns": 1794315753402858154,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753568840532,
+          "receipt_monotonic_ns": 3131859026392058,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 436214600
+          },
+          "stamp_ns": 1794315753436214600,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753606386053,
+        "receipt_monotonic_ns": 3131859063937960,
+        "file": "depth_000006.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 436214600
+            },
+            "stamp_ns": 1794315753436214600,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753606500414,
+          "receipt_monotonic_ns": 3131859064051931,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 469571289
+          },
+          "stamp_ns": 1794315753469571289,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753640189493,
+        "receipt_monotonic_ns": 3131859097741267,
+        "file": "depth_000007.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 469571289
+            },
+            "stamp_ns": 1794315753469571289,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753640262355,
+          "receipt_monotonic_ns": 3131859097813906,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 502927979
+          },
+          "stamp_ns": 1794315753502927979,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753672849574,
+        "receipt_monotonic_ns": 3131859130401532,
+        "file": "depth_000008.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 502927979
+            },
+            "stamp_ns": 1794315753502927979,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753672942120,
+          "receipt_monotonic_ns": 3131859130493666,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 536284424
+          },
+          "stamp_ns": 1794315753536284424,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753704268030,
+        "receipt_monotonic_ns": 3131859161819779,
+        "file": "depth_000009.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 536284424
+            },
+            "stamp_ns": 1794315753536284424,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753704346343,
+          "receipt_monotonic_ns": 3131859161897868,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 569641846
+          },
+          "stamp_ns": 1794315753569641846,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753745429870,
+        "receipt_monotonic_ns": 3131859202981712,
+        "file": "depth_000010.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 569641846
+            },
+            "stamp_ns": 1794315753569641846,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753745518246,
+          "receipt_monotonic_ns": 3131859203069781,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 602999023
+          },
+          "stamp_ns": 1794315753602999023,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753774838808,
+        "receipt_monotonic_ns": 3131859232390705,
+        "file": "depth_000011.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 602999023
+            },
+            "stamp_ns": 1794315753602999023,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753774916726,
+          "receipt_monotonic_ns": 3131859232468287,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 636356201
+          },
+          "stamp_ns": 1794315753636356201,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753813136617,
+        "receipt_monotonic_ns": 3131859270688311,
+        "file": "depth_000012.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 636356201
+            },
+            "stamp_ns": 1794315753636356201,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753813214983,
+          "receipt_monotonic_ns": 3131859270766556,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 669713623
+          },
+          "stamp_ns": 1794315753669713623,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753838768040,
+        "receipt_monotonic_ns": 3131859296319674,
+        "file": "depth_000013.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 669713623
+            },
+            "stamp_ns": 1794315753669713623,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753838837383,
+          "receipt_monotonic_ns": 3131859296388936,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 703070801
+          },
+          "stamp_ns": 1794315753703070801,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753872853409,
+        "receipt_monotonic_ns": 3131859330405120,
+        "file": "depth_000014.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 703070801
+            },
+            "stamp_ns": 1794315753703070801,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753872930338,
+          "receipt_monotonic_ns": 3131859330481879,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 736427979
+          },
+          "stamp_ns": 1794315753736427979,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753897142460,
+        "receipt_monotonic_ns": 3131859354694604,
+        "file": "depth_000015.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 736427979
+            },
+            "stamp_ns": 1794315753736427979,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753897327567,
+          "receipt_monotonic_ns": 3131859354879242,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 769785400
+          },
+          "stamp_ns": 1794315753769785400,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753938098370,
+        "receipt_monotonic_ns": 3131859395650189,
+        "file": "depth_000016.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 769785400
+            },
+            "stamp_ns": 1794315753769785400,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753938195934,
+          "receipt_monotonic_ns": 3131859395747486,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 803142578
+          },
+          "stamp_ns": 1794315753803142578,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315753977118813,
+        "receipt_monotonic_ns": 3131859434670582,
+        "file": "depth_000017.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 803142578
+            },
+            "stamp_ns": 1794315753803142578,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315753977215876,
+          "receipt_monotonic_ns": 3131859434767441,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 836499756
+          },
+          "stamp_ns": 1794315753836499756,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754007126923,
+        "receipt_monotonic_ns": 3131859464679465,
+        "file": "depth_000018.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 836499756
+            },
+            "stamp_ns": 1794315753836499756,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754007246165,
+          "receipt_monotonic_ns": 3131859464797720,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 869856934
+          },
+          "stamp_ns": 1794315753869856934,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754038230983,
+        "receipt_monotonic_ns": 3131859495783358,
+        "file": "depth_000019.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 869856934
+            },
+            "stamp_ns": 1794315753869856934,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754038341919,
+          "receipt_monotonic_ns": 3131859495893417,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 903214355
+          },
+          "stamp_ns": 1794315753903214355,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754073022648,
+        "receipt_monotonic_ns": 3131859530574366,
+        "file": "depth_000020.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 903214355
+            },
+            "stamp_ns": 1794315753903214355,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754073092892,
+          "receipt_monotonic_ns": 3131859530644441,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 936571533
+          },
+          "stamp_ns": 1794315753936571533,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754107674934,
+        "receipt_monotonic_ns": 3131859565226730,
+        "file": "depth_000021.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 936571533
+            },
+            "stamp_ns": 1794315753936571533,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754107752048,
+          "receipt_monotonic_ns": 3131859565303572,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315753,
+            "nanosec": 969928711
+          },
+          "stamp_ns": 1794315753969928711,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754129350684,
+        "receipt_monotonic_ns": 3131859586902599,
+        "file": "depth_000022.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315753,
+              "nanosec": 969928711
+            },
+            "stamp_ns": 1794315753969928711,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754129770314,
+          "receipt_monotonic_ns": 3131859587322031,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 3286133
+          },
+          "stamp_ns": 1794315754003286133,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754173510498,
+        "receipt_monotonic_ns": 3131859631062253,
+        "file": "depth_000023.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 3286133
+            },
+            "stamp_ns": 1794315754003286133,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754173602205,
+          "receipt_monotonic_ns": 3131859631153767,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 36643311
+          },
+          "stamp_ns": 1794315754036643311,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754208121539,
+        "receipt_monotonic_ns": 3131859665673188,
+        "file": "depth_000024.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 36643311
+            },
+            "stamp_ns": 1794315754036643311,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754208190178,
+          "receipt_monotonic_ns": 3131859665741737,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 70000488
+          },
+          "stamp_ns": 1794315754070000488,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754237086402,
+        "receipt_monotonic_ns": 3131859694638102,
+        "file": "depth_000025.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 70000488
+            },
+            "stamp_ns": 1794315754070000488,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754237168009,
+          "receipt_monotonic_ns": 3131859694719554,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 103357910
+          },
+          "stamp_ns": 1794315754103357910,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754270534230,
+        "receipt_monotonic_ns": 3131859728086121,
+        "file": "depth_000026.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 103357910
+            },
+            "stamp_ns": 1794315754103357910,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754270640780,
+          "receipt_monotonic_ns": 3131859728192292,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 136715088
+          },
+          "stamp_ns": 1794315754136715088,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754306873965,
+        "receipt_monotonic_ns": 3131859764425797,
+        "file": "depth_000027.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 136715088
+            },
+            "stamp_ns": 1794315754136715088,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754306971061,
+          "receipt_monotonic_ns": 3131859764522639,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 170072266
+          },
+          "stamp_ns": 1794315754170072266,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754337250979,
+        "receipt_monotonic_ns": 3131859794802993,
+        "file": "depth_000028.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 170072266
+            },
+            "stamp_ns": 1794315754170072266,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754337354893,
+          "receipt_monotonic_ns": 3131859794906452,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      },
+      {
+        "header": {
+          "stamp": {
+            "sec": 1794315754,
+            "nanosec": 203429443
+          },
+          "stamp_ns": 1794315754203429443,
+          "frame_id": "d435_depth_optical_frame"
+        },
+        "receipt_unix_ns": 1794315754375917181,
+        "receipt_monotonic_ns": 3131859833468845,
+        "file": "depth_000029.png",
+        "camera_info": {
+          "header": {
+            "stamp": {
+              "sec": 1794315754,
+              "nanosec": 203429443
+            },
+            "stamp_ns": 1794315754203429443,
+            "frame_id": "d435_depth_optical_frame"
+          },
+          "receipt_unix_ns": 1794315754375993385,
+          "receipt_monotonic_ns": 3131859833544933,
+          "width": 640,
+          "height": 480,
+          "distortion_model": "plumb_bob",
+          "k": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "d": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "r": [
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "p": [
+            389.7478332519531,
+            0.0,
+            319.9681701660156,
+            0.0,
+            0.0,
+            389.7478332519531,
+            238.43368530273438,
+            0.0,
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          "binning_x": 0,
+          "binning_y": 0,
+          "roi": {
+            "x_offset": 0,
+            "y_offset": 0,
+            "height": 0,
+            "width": 0,
+            "do_rectify": false
+          }
+        },
+        "encoding": "16UC1",
+        "stored_encoding": "16UC1"
+      }
+    ]
+  },
+  "tf_static": [
+    {
+      "parent": "d435_link",
+      "child": "d435_depth_frame",
+      "translation": [
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "rotation_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "stamp": {
+        "sec": 1794315674,
+        "nanosec": 950070824
+      },
+      "receipt_unix_ns": 1794315753513266992,
+      "receipt_monotonic_ns": 3131858970818675
+    },
+    {
+      "parent": "d435_depth_frame",
+      "child": "d435_depth_optical_frame",
+      "translation": [
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "rotation_xyzw": [
+        -0.5,
+        0.4999999999999999,
+        -0.5,
+        0.5000000000000001
+      ],
+      "stamp": {
+        "sec": 1794315674,
+        "nanosec": 950070824
+      },
+      "receipt_unix_ns": 1794315753513266992,
+      "receipt_monotonic_ns": 3131858970818675
+    },
+    {
+      "parent": "d435_link",
+      "child": "d435_color_frame",
+      "translation": [
+        -2.412286812614184e-05,
+        0.015044488944113255,
+        0.00040407126653008163
+      ],
+      "rotation_xyzw": [
+        0.0027904503513127565,
+        -0.0026742827612906694,
+        -0.003935264889150858,
+        0.9999848008155823
+      ],
+      "stamp": {
+        "sec": 1794315687,
+        "nanosec": 758872767
+      },
+      "receipt_unix_ns": 1794315753513266992,
+      "receipt_monotonic_ns": 3131858970818675
+    },
+    {
+      "parent": "d435_color_frame",
+      "child": "d435_color_optical_frame",
+      "translation": [
+        0.0,
+        -0.0,
+        -0.0
+      ],
+      "rotation_xyzw": [
+        -0.5,
+        0.4999999999999999,
+        -0.5,
+        0.5000000000000001
+      ],
+      "stamp": {
+        "sec": 1794315687,
+        "nanosec": 758872767
+      },
+      "receipt_unix_ns": 1794315753513266992,
+      "receipt_monotonic_ns": 3131858970818675
+    }
+  ]
+}
