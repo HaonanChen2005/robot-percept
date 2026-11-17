@@ -1,0 +1,40 @@
+{
+  "source_stamp_ns": 1794910935251411865,
+  "source_mask": "mask120/mask.png",
+  "method": "keep largest 8-connected component only; no main-boundary editing",
+  "original_foreground_pixels": 24648,
+  "clean_foreground_pixels": 24534,
+  "deleted_pixels": 114,
+  "deleted_components": 8,
+  "components_original_area": [
+    24534,
+    1,
+    4,
+    4,
+    1,
+    1,
+    1,
+    1,
+    101
+  ],
+  "body_lid_handle_connected": true,
+  "mask_sha256": "e547f7a28cd89f321033caaaf35435cb965c98b81c7718238d704eebe8c90c3f",
+  "valid_aligned_depth_pixels": 21856,
+  "valid_aligned_depth_fraction": 0.8908453574631124,
+  "depth_quantiles_m": [
+    0.5261694192886353,
+    0.5302944928407669,
+    0.5505256652832031,
+    0.7803649455308914,
+    0.9024258255958557
+  ],
+  "interior_valid_fraction": 0.8865815443618166,
+  "interior_depth_quantiles_m": [
+    0.5261694192886353,
+    0.5300083160400391,
+    0.5484169125556946,
+    0.7815690040588379,
+    0.8136983513832092
+  ],
+  "parent_review": "mask120 visually accepted except isolated non-object island; parent authorizes largest-component cleanup then registration with projection check"
+}

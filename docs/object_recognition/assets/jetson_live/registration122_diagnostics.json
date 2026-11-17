@@ -1,0 +1,12 @@
+{
+  "run_id": "122",
+  "matrix_latency_seconds": 12.621414647,
+  "detection_latency_seconds": 12.632485217,
+  "frame_contract_pass": true,
+  "silhouette_iou": 0.8723412058090069,
+  "valid_overlap_depth_pixels": 21239,
+  "median_signed_depth_error_mm": 1.3340192533325412,
+  "median_abs_depth_error_mm": 3.8373240596359937,
+  "p95_abs_depth_error_mm": 88.86250519842623,
+  "diagnostic_scope": "surface agreement with supplied mask/aligned depth, not independent ground-truth6D accuracy"
+}

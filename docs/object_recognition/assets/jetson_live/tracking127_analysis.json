@@ -1,0 +1,328 @@
+{
+  "mode": "LIVE_DIAGNOSTIC_NOT_ACCURACY_ACCEPTANCE",
+  "performance_pass": false,
+  "accuracy_pass": false,
+  "counts": {
+    "source_color_callbacks": 242,
+    "submitted": 223,
+    "published": 223,
+    "independent_received": 223,
+    "valid_received": 223,
+    "missing_submitted_outputs": [],
+    "missing_published_receipts": [],
+    "unexpected_receipts": [],
+    "duplicate_receipts": 0,
+    "drop_reasons": {
+      "dropped_no_depth_within_1ms": 17,
+      "dropped_latest_before_submit": 2
+    },
+    "pre_submission_drop_count": 19,
+    "pre_submission_drop_ratio": 0.07851239669421488,
+    "max_consecutive_pre_submission_drops": 2,
+    "re_registration_count": 0,
+    "total_registration_count_including122": 1
+  },
+  "window_seconds": 9.5,
+  "valid_output_rate_per_window_hz": 23.473684210526315,
+  "valid_output_receipt_span_rate_hz": 23.82792655113124,
+  "source_stamp_span_s": 9.474357666,
+  "source_rate_hz": 25.437080643985055,
+  "deadline_ms": 33.3,
+  "deadline_misses": 223,
+  "deadline_miss_ratio": 1.0,
+  "timing": {
+    "acquisition_to_independent_receipt_ms": {
+      "n": 223,
+      "p50": 67.563414,
+      "p95": 83.45759079999996,
+      "max": 239.324024,
+      "min": 55.733657
+    },
+    "all_source_ingress_ms": {
+      "n": 242,
+      "p50": 35.1213685,
+      "p95": 37.0879972,
+      "max": 40.85489,
+      "min": 34.187843
+    },
+    "delivered_source_ingress_ms": {
+      "n": 223,
+      "p50": 35.120766,
+      "p95": 37.043057399999995,
+      "max": 38.442416,
+      "min": 34.187843
+    },
+    "preparation_ms": {
+      "n": 223,
+      "p50": 4.01193,
+      "p95": 5.079640899999997,
+      "max": 7.517841,
+      "min": 2.24579
+    },
+    "callback_to_submit_ms": {
+      "n": 223,
+      "p50": 4.10016,
+      "p95": 14.145007399999937,
+      "max": 155.500848,
+      "min": 2.66822
+    },
+    "submit_to_paired_output_ms": {
+      "n": 223,
+      "p50": 27.86711,
+      "p95": 34.91591299999998,
+      "max": 176.528533,
+      "min": 17.657529
+    },
+    "publish_to_independent_receipt_ms": {
+      "n": 223,
+      "p50": 0.294389,
+      "p95": 0.43997009999999953,
+      "max": 1.123375,
+      "min": 0.236625
+    },
+    "acquisition_pair_abs_skew_ms": {
+      "n": 223,
+      "p50": 0.01709,
+      "p95": 0.01709,
+      "max": 0.01709,
+      "min": 0.016845
+    }
+  },
+  "source_evidence": {
+    "color": {
+      "images": 242,
+      "source_span_s": 9.474357666,
+      "source_rate_hz": 25.437080643985052,
+      "metadata_rows_in_image_span": 267,
+      "metadata_present_image_absent": 25,
+      "image_without_metadata": 0,
+      "matched_frame_counter_missing_count": 43,
+      "matched_frame_counter_max_gap": 5,
+      "clock_domains": [
+        "global_time"
+      ],
+      "limit": "Subscriber evidence does not uniquely separate sensor/driver publication and DDS delivery loss.",
+      "metadata_sdk_arrival_minus_acquisition_ms": {
+        "n": 267,
+        "p50": 31.737305,
+        "p95": 32.2458987,
+        "max": 34.179443,
+        "min": 31.047119
+      },
+      "image_receipt_minus_sdk_arrival_ms": {
+        "n": 242,
+        "p50": 3.4053965,
+        "p95": 5.220807499999999,
+        "max": 8.284333,
+        "min": 2.095063
+      },
+      "matched_source_missing_stamps_approx_count": 43
+    },
+    "depth": {
+      "images": 263,
+      "source_span_s": 9.474356445,
+      "source_rate_hz": 27.65359330957703,
+      "metadata_rows_in_image_span": 271,
+      "metadata_present_image_absent": 8,
+      "image_without_metadata": 0,
+      "matched_frame_counter_missing_count": 22,
+      "matched_frame_counter_max_gap": 3,
+      "clock_domains": [
+        "global_time"
+      ],
+      "limit": "Subscriber evidence does not uniquely separate sensor/driver publication and DDS delivery loss."
+    }
+  },
+  "clock_offset_range_ns": 2528,
+  "numerical": {
+    "all_finite": true,
+    "all_valid_fields": true,
+    "frame_contract_max_abs_error": 6.121859151830833e-07,
+    "base_transform_max_abs_error": 9.688379612460274e-11,
+    "centered_rigidity_max_error": 1.0854617351618856e-06,
+    "max_translation_from_registration_m": 0.00265033788384606,
+    "max_rotation_from_registration_deg": 1.2633871427412284,
+    "max_adjacent_translation_step_m": 0.0027596873696893454,
+    "max_adjacent_rotation_step_deg": 1.0048311755967358
+  },
+  "resources": {
+    "samples": 94,
+    "gpu_frequency_hz": {
+      "valid_samples": 94,
+      "unavailable_samples": 0,
+      "mean": 527361702.12765956,
+      "min": 306000000,
+      "max": 918000000
+    },
+    "gpu_temperature_mc": {
+      "valid_samples": 94,
+      "unavailable_samples": 0,
+      "mean": 44938.47872340425,
+      "min": 43625,
+      "max": 46218
+    },
+    "cpu_temperature_mc": {
+      "valid_samples": 94,
+      "unavailable_samples": 0,
+      "mean": 51310.5,
+      "min": 50500,
+      "max": 52750
+    },
+    "native": {
+      "rss_first_mib": 711.6875,
+      "rss_last_mib": 868.42578125,
+      "rss_max_mib": 868.42578125,
+      "average_cpu_cores": 1.8280118388892457
+    },
+    "collector": {
+      "rss_first_mib": 277.02734375,
+      "rss_last_mib": 276.91015625,
+      "rss_max_mib": 277.02734375,
+      "average_cpu_cores": 0.00635830204831042
+    },
+    "tegrastats_samples": 89,
+    "ram_mb": {
+      "min": 14049.0,
+      "max": 14223.0,
+      "mean": 14166.056179775282,
+      "first": 14049.0,
+      "last": 14171.0
+    },
+    "gpu_load_percent": {
+      "min": 0.0,
+      "max": 99.0,
+      "mean": 64.13483146067416,
+      "first": 41.0,
+      "last": 86.0
+    },
+    "vdd_gpu_soc_mw": {
+      "min": 5537.0,
+      "max": 10679.0,
+      "mean": 9300.865168539325,
+      "first": 5537.0,
+      "last": 10679.0
+    },
+    "vdd_cpu_cv_mw": {
+      "min": 4744.0,
+      "max": 7116.0,
+      "mean": 5507.943820224719,
+      "first": 5535.0,
+      "last": 5139.0
+    },
+    "vin_sys_5v0_mw": {
+      "min": 6910.0,
+      "max": 7502.0,
+      "mean": 7322.786516853933,
+      "first": 6910.0,
+      "last": 7404.0
+    },
+    "cpu_c": {
+      "min": 50.562,
+      "max": 53.5,
+      "mean": 51.31206741573033,
+      "first": 51.031,
+      "last": 51.25
+    },
+    "tj_c": {
+      "min": 50.562,
+      "max": 53.5,
+      "mean": 51.32753932584269,
+      "first": 51.031,
+      "last": 51.25
+    },
+    "soc0_c": {
+      "min": 45.093,
+      "max": 46.218,
+      "mean": 45.790000000000006,
+      "first": 45.093,
+      "last": 46.125
+    }
+  },
+  "clean_exit": true,
+  "limits": [
+    "Body-core depth disagreement is a correctness blocker; finite poses are not6D accuracy.",
+    "Single authorized9.5s observation-only diagnostic, not warmed acceptance; no second run or endurance.",
+    "Legacy replay_release fields are0 and unused; latency uses camera header acquisition Unix time and independent collector Unix receipt.",
+    "Mask121 used only for captured first-frame registration122, never for live tracking127."
+  ],
+  "accounting_extension": {
+    "camera_counter_interval_frames": 285,
+    "image_callbacks": 242,
+    "metadata_without_image_callbacks": 25,
+    "neither_metadata_nor_image_observed": 18,
+    "max_consecutive_unobserved_camera_frames": 5,
+    "all_camera_counter_frames_accounted_as_observed_or_gap": true,
+    "no_depth_pairs_later_observed": 0,
+    "no_depth_pairs_never_observed_in_window": 17,
+    "callback_lateness_definition": "actual RGB acquisition header Unix timestamp to C++ color callback Unix time; no synthetic replay release/grid",
+    "maximum_latency_sequence": 1,
+    "maximum_latency_source_stamp_ns": 1794912843250266846
+  },
+  "current_geometry_numeric": {
+    "120": {
+      "pixels": 307200,
+      "python_cpu_gpu_bitwise_equal": true,
+      "max_absolute_error_m": 0.0
+    },
+    "125": {
+      "pixels": 307200,
+      "python_cpu_gpu_bitwise_equal": true,
+      "max_absolute_error_m": 0.0
+    }
+  },
+  "post_run_frozen_runtime_engine_matches": {
+    "/home/nvidia/foundationpose_scene03/trt107_eval/workspace/install/fp107_runtime/lib/fp107_runtime/component_container_mt_fp107": true,
+    "/home/nvidia/foundationpose_scene03/trt107_eval/workspace/install/fp107_runtime/lib/libreplay_component.so": true,
+    "/home/nvidia/foundationpose_scene03/trt107_eval/engines/score_trt107_fp32_workspace4096.plan": true,
+    "/home/nvidia/foundationpose_scene03/trt107_eval/engines/refine_trt107_fp32.plan": true
+  },
+  "final_camera_processes": [
+    "7661 /opt/ros/humble/lib/realsense2_camera/realsense2_camera_node --ros-args -r __node:=d435 -r __ns:=/cameras --params-file /home/nvidia/Workspace/tianji-wuji-retargeting/.runtime/tmp/launch_params_l_oy9qaz"
+  ],
+  "final_owned_test_processes": [],
+  "parent_visual_review": {
+    "capture117": "kettle clearly visible; bbox was a prompt only",
+    "mask121": "largest component retains lid/body/spout/handle; hole background; removed8islands/114pixels; engineering mask, not precise ground truth",
+    "registration122": "coarse original-mesh projection sanity; body depth disagreement unresolved",
+    "fresh125": "no visible relative motion; registration122 seed permitted for one<=10s diagnostic",
+    "tracking127_first_middle_last": "seq0/114/241 remain on kettle, no visible jump to gripper; numerical and visual continuity only"
+  },
+  "registration_input_to_detection_s": 12.632485217,
+  "registration_capture_source_stamp_ns": 1794910935251411865,
+  "registration_latency_scope": "Delayed processing of actual captured117 frame; publish-to-independent Python Detection receipt, not acquisition-to-first-pose latency.",
+  "body_depth_blocker": {
+    "overlap_pixels": 2047,
+    "signed_quantiles_mm": [
+      -205.33326842564315,
+      -193.62075944006796,
+      -25.313052804865286,
+      32.549763819143294,
+      41.8985766652048
+    ],
+    "abs_quantiles_mm": [
+      1.7957531866678034,
+      10.664598899237909,
+      34.80563355855082,
+      193.62075944006796,
+      205.33326842564315
+    ],
+    "abs_gt20mm_pixels": 1557,
+    "abs_gt50mm_pixels": 847,
+    "observed_depth_quantiles_m": [
+      0.5409823656082153,
+      0.5448541522026062,
+      0.6951619386672974,
+      0.8046006679534912,
+      0.8136983513832092
+    ],
+    "rendered_depth_quantiles_m": [
+      0.5496564540825495,
+      0.5581876917457819,
+      0.608610196545632,
+      0.6832941847670468,
+      0.7636344898894356
+    ]
+  },
+  "endurance_started": false,
+  "independent_code_review_performed": false
+}
