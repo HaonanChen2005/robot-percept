@@ -44,7 +44,11 @@ for name in ('robot_perception', 'robot_perception.ui', 'robot_perception.calibr
              'robot_perception.calibration.extrinsics',
              'robot_perception.calibration.extrinsics_session',
              'robot_perception.calibration.extrinsics_live',
-             'robot_perception.calibration.extrinsics_ui'):
+             'robot_perception.calibration.extrinsics_ui',
+             'robot_perception.object_recognition',
+             'robot_perception.object_recognition.header_clock',
+             'robot_perception.object_recognition.ros_transport',
+             'robot_perception.object_recognition.no_motion'):
     importlib.import_module(name)
 assert 'robot_perception.ui._extrinsics_window' not in sys.modules
 '''
@@ -53,7 +57,8 @@ assert 'robot_perception.ui._extrinsics_window' not in sys.modules
 
     def test_python_module_help_without_qt_or_ros(self):
         for module in ("robot_perception", "robot_perception.calibration.calibrate",
-                       "robot_perception.calibration.extrinsics_ui"):
+                       "robot_perception.calibration.extrinsics_ui",
+                       "robot_perception.object_recognition.no_motion"):
             with self.subTest(module=module):
                 code = IMPORT_GUARD + f'''
 import runpy
@@ -74,7 +79,7 @@ from importlib.metadata import distribution
 from importlib.resources import as_file, files
 entries = {e.name: e for e in distribution('robot-perception').entry_points
            if e.group == 'console_scripts'}
-assert set(entries) == {'robot-calibrate', 'robot-extrinsics-ui'}
+assert set(entries) == {'robot-calibrate', 'robot-extrinsics-ui', 'robot-recognize-no-motion'}
 for entry in entries.values():
     try:
         entry.load()(['--help'])

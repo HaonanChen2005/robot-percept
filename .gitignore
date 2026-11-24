@@ -6,9 +6,9 @@ dist/
 .venv/
 venv/
 .pytest_cache/
-# Local-only calibration records (data/), outputs, models and machine-local files.
-# Versioned camera, board and DDS configuration lives in config/.
-# Raw captures stay out of git; reusable models and milestone results are retained.
+# Versioned calibration records live in data/vision_calibration; configuration in config/.
+# Ignore local session/results directories, model weights and machine-local files.
+# Existing tracked assets and milestone results remain versioned.
 /data/kettleblack/scenes/scene_01_no_kettle_link_check/
 /data/kettleblack/scenes/scene_01_top_cropped/
 /data/kettleblack/scenes/scene_02/
@@ -25,9 +25,9 @@ venv/
 .env.*
 
 /data/kettleblack/scenes/**
-!/data/kettleblack/scenes/scene_03/mask**.*
 
-# scene_03: track only the accepted mask, configuration and results
+# scene_03: retain the seven already-tracked accepted artifacts below.
+# The parent scenes rule still ignores untracked scene contents.
 /data/kettleblack/scenes/scene_03/*
 !/data/kettleblack/scenes/scene_03/snapshot.json
 !/data/kettleblack/scenes/scene_03/color_000000.png
