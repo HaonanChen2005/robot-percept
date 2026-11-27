@@ -27,7 +27,7 @@ from robot_perception.calibration.common import CalibrationError, sha256
 from robot_perception.calibration.extrinsics import inverse
 from robot_perception.calibration.rgbd_snapshot import SnapshotWriter
 from robot_perception.calibration.urdf_fk import load_urdf, origin_transform
-from test_rgbd_snapshot import messages, tf_message
+from .test_rgbd_snapshot import messages, tf_message
 
 
 def box_triangles(size=(.16, .10, .16)):

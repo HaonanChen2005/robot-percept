@@ -6,14 +6,13 @@ The prompt is Sam2Prompt(box=(x0, y0, x1, y1)) and/or labelled pixel points.
 There is no detector, automatic retry, mask repair, or tracking callback here.
 
 Every call loads the model in a new process and releases it before returning.
-Configure InitLimits.mask_timeout_s for this cold start, and cleanup_timeout_s
+Configure Frame0Limits.mask_timeout_s for this cold start, and cleanup_timeout_s
 for remote cleanup PLUS terminate_grace_s + reap_timeout_s + scheduling margin.
 The caller's Cancellation deadline and config.timeout_s are both enforced.
 No SAM, NumPy, CUDA or ROS import is required in the caller's Python environment.
 """
 from dataclasses import asdict, dataclass
 import hashlib
-import json
 import math
 import os
 from pathlib import Path
@@ -26,14 +25,11 @@ import time
 from typing import Optional, Tuple
 import uuid
 
-from ._sam2_protocol import HEADER_LIMIT, VERSION, decode_header, encode_header
-from .types import (Busy, Cancellation, CleanupFailed, Mask, SegmentationFailed,
+from .protocol import HEADER_LIMIT, VERSION, decode_header, encode_header
+from ..types import (Busy, Cancellation, CleanupFailed, Mask, SegmentationFailed,
                     Snapshot, positive)
 
-SAM2_REVISION = '2b90b9f5ceec907a1c18123530e92e794ad901a4'
-CHECKPOINT_SHA256 = '2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318'
 CONFIG_NAME = 'configs/sam2.1/sam2.1_hiera_l.yaml'
-CONFIG_SHA256 = '1dbd6cb6dfebeaf588c7006ee222c6efbfa9049a7ad472a3cdfb2f5d919e8107'
 POLL_S = 0.02
 STDERR_LIMIT = 16384
 
@@ -91,7 +87,7 @@ class Sam2Config:
         for name in ('timeout_s', 'terminate_grace_s', 'reap_timeout_s'):
             positive(getattr(self, name), name)
         if self.config_name != CONFIG_NAME:
-            raise ValueError('this provider requires the pinned SAM2.1 Hiera Large config')
+            raise ValueError('this provider requires the specified SAM2.1 Hiera Large config')
         for name in ('python_executable', 'source_dir', 'checkpoint'):
             path = Path(getattr(self, name))
             if not path.is_absolute():
@@ -107,25 +103,15 @@ class Sam2Config:
 
 
 class Sam2Provider:
-    """Session-isolated callable; overlapping calls fail rather than queue.
-
-    last_diagnostics is a detached JSON value for the latest successful call,
-    cleared on every new call. It contains model identity, settings and measured
-    stage durations, not segmentation accuracy or a deployment latency SLA.
-    """
+    """Session-isolated callable; overlapping calls fail rather than queue."""
     def __init__(self, config: Sam2Config):
         self.config = config
         self._lock = threading.Lock()
-        self._diagnostics_json = None
         self._unreaped = None
-
-    @property
-    def last_diagnostics(self):
-        return json.loads(self._diagnostics_json) if self._diagnostics_json else None
 
     def _command(self):
         return [self.config.python_executable, '-B', '-s', '-m',
-                'robot_perception.object_recognition.sam2_worker']
+                'robot_perception.object_recognition.sam2.worker']
 
     def _environment(self):
         env = dict(os.environ)
@@ -133,7 +119,7 @@ class Sam2Provider:
         # into the configured Python3.12/NumPy2 process.
         env.pop('PYTHONHOME', None)
         env.pop('NVIDIA_TF32_OVERRIDE', None)
-        env['PYTHONPATH'] = os.pathsep.join((str(Path(__file__).resolve().parents[2]),
+        env['PYTHONPATH'] = os.pathsep.join((str(Path(__file__).resolve().parents[3]),
                                            self.config.source_dir))
         env.update(PYTHONNOUSERSITE='1', PYTHONDONTWRITEBYTECODE='1',
                    HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1')
@@ -146,7 +132,6 @@ class Sam2Provider:
         proc = None
         started = time.monotonic()
         try:
-            self._diagnostics_json = None
             if self._unreaped is not None:
                 if self._unreaped.poll() is None:
                     raise CleanupFailed('previous SAM2 process still has not been reaped')
@@ -191,22 +176,12 @@ class Sam2Provider:
                     response.get('payload_bytes') != len(data)):
                 raise ValueError('SAM2 worker returned invalid mask metadata')
             mask = Mask.for_snapshot(snapshot, data)
-            diagnostics = response.get('diagnostics')
-            if not isinstance(diagnostics, dict):
-                raise ValueError('SAM2 worker omitted model diagnostics')
-            diagnostics.update(request_id=request['request_id'], frame=request['frame'],
-                               rgb_sha256=request['rgb_sha256'], prompt=request['prompt'],
-                               mask_sha256=hashlib.sha256(data).hexdigest(),
-                               worker_stderr_tail=stderr)
-            # Cleanup precedes publication of diagnostics/the returned mask.
             finished_proc, proc = proc, None
             self._finish_process(finished_proc)
             cancellation.raise_if_cancelled()
             elapsed = time.monotonic() - started
             if elapsed >= self.config.timeout_s:
                 raise SegmentationFailed('SAM2 process deadline expired during result validation')
-            diagnostics['provider_elapsed_s'] = elapsed
-            self._diagnostics_json = json.dumps(diagnostics, allow_nan=False)
             return mask
         except (ValueError, TypeError, OSError, KeyError) as exc:
             raise SegmentationFailed(str(exc)) from exc

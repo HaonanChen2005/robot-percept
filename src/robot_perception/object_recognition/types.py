@@ -1,17 +1,13 @@
-"""Immutable public values. This module imports neither ROS nor numerical/ML stacks."""
+"""Public values and shared transport contracts; no ROS or numerical/ML imports."""
 from dataclasses import dataclass
 from enum import IntEnum
 import math
 import threading
 import time
-from typing import Any, Callable, Optional, Tuple, TYPE_CHECKING
-
-if TYPE_CHECKING:
-    from .header_clock import HeaderCoverage
+from typing import Any, Callable, Optional, Tuple
 
 MAX_RGB_BYTES = 1920 * 1080 * 3
 INT64_MAX = 2**63 - 1
-UINT64_MAX = 2**64 - 1
 
 
 class RecognitionError(RuntimeError):
@@ -22,12 +18,6 @@ class InvalidObservation(RecognitionError): pass
 class Unavailable(RecognitionError): pass
 class RepeatedObservation(RecognitionError): pass
 class WrongSession(RecognitionError): pass
-class StaleObservation(RecognitionError): pass
-class FutureObservation(RecognitionError): pass
-class BeforeBarrier(RecognitionError): pass
-class ClockUnavailable(RecognitionError): pass
-class ClockJump(ClockUnavailable): pass
-class ObservationTimeout(RecognitionError): pass
 class InitializationTimeout(RecognitionError): pass
 class InitializationFailed(RecognitionError): pass
 class SegmentationFailed(InitializationFailed): pass
@@ -91,13 +81,6 @@ def duration_ns(seconds: float) -> int:
     return numerator * 1_000_000_000 // denominator
 
 
-def clock_now_ns(clock: Callable[[], int]) -> int:
-    try:
-        return nanoseconds(clock(), 'caller clock time')
-    except ValueError as exc:
-        raise ClockUnavailable(str(exc)) from exc
-
-
 def text(value: str, name: str, limit: int) -> None:
     if not isinstance(value, str) or not value or len(value.encode('utf-8')) > limit:
         raise ValueError(f"{name} must contain 1..{limit} UTF-8 bytes")
@@ -152,24 +135,24 @@ class SourceTime:
     clock_id: str
     clock_epoch: str
     freshness_basis: str = ''
-    header_clock: Optional['HeaderClockIdentity'] = None
+    header_clock: None = None
 
     def validate(self) -> None:
-        if self.freshness_basis == 'driver_header_time':
-            if not isinstance(self.header_clock, HeaderClockIdentity):
-                raise ValueError('driver_header_time requires HeaderClockIdentity')
-            self.header_clock.validate()
-            if (self.clock_id, self.clock_epoch) != (self.header_clock.source_clock_id,
-                                                    self.header_clock.source_clock_epoch):
-                raise ValueError('source clock differs from header identity')
-        elif self.freshness_basis not in ('', 'affine_monotonic') or self.header_clock is not None:
-            raise ValueError('unknown/mixed source freshness basis')
+        if self.freshness_basis != '' or self.header_clock is not None:
+            raise ValueError('only unvalidated acquisition headers are supported')
         text(self.clock_id, 'clock_id', 128)
         text(self.clock_epoch, 'clock_epoch', 64)
         nanoseconds(self.rgb_stamp_ns, 'rgb_stamp_ns', minimum=1)
         nanoseconds(self.depth_stamp_ns, 'depth_stamp_ns', minimum=1)
         if abs(self.rgb_stamp_ns - self.depth_stamp_ns) > 1_000_000:
             raise ValueError('RGB-D original acquisition stamps differ by >1 ms')
+
+    def validate_session(self, session: Session) -> None:
+        """Require original acquisition headers belonging to this server instance."""
+        if (self.clock_id != 'unvalidated_acquisition_headers' or
+                self.clock_epoch != session.server_instance_id or
+                self.freshness_basis != '' or self.header_clock is not None):
+            raise ValueError('requires original unvalidated acquisition headers, not clock evidence')
 
 
 @dataclass(frozen=True)
@@ -287,45 +270,63 @@ class Observation:
 
 
 @dataclass(frozen=True)
-class Freshness:
-    max_age_s: float
-    max_receipt_age_s: float
-    max_clock_uncertainty_s: float
-    # Optional one-time barrier in caller monotonic ns. Do not set to every tick.
-    acquired_after_ns: Optional[int] = None
-
-    def __post_init__(self) -> None:
-        for name in ('max_age_s', 'max_receipt_age_s', 'max_clock_uncertainty_s'):
-            positive(getattr(self, name), name)
-        if self.acquired_after_ns is not None:
-            nanoseconds(self.acquired_after_ns, 'acquired_after_ns')
-
-
-@dataclass(frozen=True)
-class InitLimits:
+class Frame0Limits:
+    """Elapsed operation bounds only; no acquisition-age policy or clock lease."""
     timeout_s: float
     mask_timeout_s: float
-    first_tracking_timeout_s: float
     cleanup_timeout_s: float
-    freshness: 'Freshness | HeaderFreshness'
     max_snapshot_bytes: int = MAX_RGB_BYTES
 
     def __post_init__(self) -> None:
-        for name in ('timeout_s', 'mask_timeout_s', 'first_tracking_timeout_s', 'cleanup_timeout_s'):
+        for name in ('timeout_s', 'mask_timeout_s', 'cleanup_timeout_s'):
             positive(getattr(self, name), name)
-        if not 0 < self.max_snapshot_bytes <= MAX_RGB_BYTES:
+            if getattr(self, name) > 600:
+                raise ValueError(f'{name} must be <=600s')
+        if self.mask_timeout_s > self.timeout_s:
+            raise ValueError('mask timeout must not exceed total timeout')
+        if type(self.max_snapshot_bytes) is not int or not 0 < self.max_snapshot_bytes <= MAX_RGB_BYTES:
             raise ValueError('max_snapshot_bytes outside wire bound')
-        if max(self.mask_timeout_s, self.first_tracking_timeout_s) > self.timeout_s:
-            raise ValueError('phase timeout must not exceed total timeout')
 
 
 @dataclass(frozen=True)
-class InitRequest:
+class Request:
     session_id: str
     object_id: str
-    limits: InitLimits
-    freshness_basis: str = ''
-    header_clock: Optional['HeaderClockPreparation'] = None
+    limits: Frame0Limits
+
+
+@dataclass(frozen=True)
+class Frame0Reply:
+    """Transport outcome, including the actual ROS Action terminal status."""
+    success: bool
+    reason: str
+    session: Session
+    registration: Optional[Observation]
+    drained: bool
+    action_status: int
+
+
+@dataclass(frozen=True)
+class Frame0Result:
+    """Drained one-shot registration; never an active/freshness-certified session."""
+    registration: Observation
+    frame: Frame
+
+    @property
+    def pose(self) -> Pose:
+        return self.registration.pose
+
+    @property
+    def session(self) -> Session:
+        return self.frame.session
+
+    @property
+    def source(self) -> SourceTime:
+        return self.frame.source
+
+    @property
+    def freshness_verified(self) -> bool:
+        return False
 
 
 @dataclass(frozen=True)
@@ -336,24 +337,8 @@ class Feedback:
     snapshot: Optional[Snapshot] = None
 
 
-@dataclass(frozen=True, slots=True)
-class InitializationProgress:
-    """Latest client-owned progress, not completion or acquisition evidence.
-
-    attempt_id is the requested session UUID, available before server feedback.
-    session is None until the server identity is adopted; stage is None before
-    feedback or cleanup begins. reason is bounded to 512 characters by the client.
-    No image, mask, timestamp or history.
-    """
-    attempt_id: str
-    object_id: str
-    session: Optional[Session]
-    stage: Optional[Stage]
-    reason: str = ''
-
-
 @dataclass(frozen=True)
-class InitResult:
+class InitReply:
     success: bool
     reason: str
     session: Session
@@ -366,15 +351,52 @@ class Initialization:
     session: Session
     registration: Observation
     first_tracking: Observation
-    registration_coverage: Optional['HeaderCoverage'] = None
-    first_tracking_coverage: Optional['HeaderCoverage'] = None
+
+
+class Operation:
+    """Transport-fed single feedback slot and single terminal result, not a queue."""
+    def __init__(self):
+        self.condition = threading.Condition()
+        self.feedback: Optional[Feedback] = None
+        self.result: Optional[InitReply | Frame0Reply] = None
+        self.error: Optional[Exception] = None
+        self.version = 0
+
+    def update(self, feedback: Feedback) -> None:
+        with self.condition:
+            if self.result is None and self.error is None:
+                self.feedback = feedback
+                self.version += 1
+                self.condition.notify_all()
+
+    def finish(self, result: InitReply | Frame0Reply) -> None:
+        with self.condition:
+            if self.result is None and self.error is None:
+                self.result = result
+                self.version += 1
+                self.condition.notify_all()
+
+    def fail(self, error: Exception) -> None:
+        with self.condition:
+            if self.error is None:
+                self.error = error
+                self.version += 1
+                self.condition.notify_all()
+
+    def read(self):
+        with self.condition:
+            return self.version, self.feedback, self.result, self.error
+
+    def wait(self, version: int, timeout: float) -> None:
+        with self.condition:
+            if self.version == version:
+                self.condition.wait(timeout)
 
 
 class Cancellation:
     """Cooperative mask-provider cancellation, with an absolute local deadline."""
-    def __init__(self, deadline_ns: int, clock: Callable[[], int] = time.monotonic_ns):
+    def __init__(self, deadline_ns: int):
         self.deadline_ns = nanoseconds(deadline_ns, 'cancellation deadline_ns')
-        self._clock = clock
         self._event = threading.Event()
 
     def cancel(self) -> None:
@@ -382,7 +404,7 @@ class Cancellation:
 
     @property
     def cancelled(self) -> bool:
-        return self._event.is_set() or clock_now_ns(self._clock) >= self.deadline_ns
+        return self._event.is_set() or time.monotonic_ns() >= self.deadline_ns
 
     def raise_if_cancelled(self) -> None:
         if self.cancelled:
@@ -393,162 +415,13 @@ class Cancellation:
             raise ValueError('cancellation wait must be finite and nonnegative')
         if timeout != 0:
             positive(timeout, 'cancellation wait')
-        until = min(self.deadline_ns, clock_now_ns(self._clock) + duration_ns(timeout))
+        until = min(self.deadline_ns, time.monotonic_ns() + duration_ns(timeout))
         while not self._event.is_set():
-            remaining = (until - clock_now_ns(self._clock)) / 1e9
+            remaining = (until - time.monotonic_ns()) / 1e9
             if remaining <= 0:
                 break
-            # Event.wait uses the runtime's wait clock. Recheck the injected
-            # provider in short slices so BOOTTIME suspend advance is honored.
             self._event.wait(min(.02, remaining))
         return self.cancelled
 
 
 MaskProvider = Callable[[Snapshot, Any, Cancellation], Mask]
-
-
-def canonical_uuid(value: str, name: str) -> None:
-    import uuid
-    if type(value) is not str:
-        raise ValueError(f'{name} must be a canonical UUID')
-    try:
-        valid = str(uuid.UUID(value)) == value
-    except (ValueError, AttributeError):
-        valid = False
-    if not valid:
-        raise ValueError(f'{name} must be a canonical UUID')
-
-
-@dataclass(frozen=True)
-class BoottimeIdentity:
-    boot_id: str
-    provider_id: str
-    run_id: str
-    clock_id: str = 'CLOCK_BOOTTIME'
-
-    def validate(self) -> None:
-        if self.clock_id != 'CLOCK_BOOTTIME':
-            raise ValueError('explicit CLOCK_BOOTTIME is required')
-        for name in ('boot_id', 'provider_id', 'run_id'):
-            canonical_uuid(getattr(self, name), name)
-
-
-@dataclass(frozen=True)
-class BoottimeBarrier:
-    identity: BoottimeIdentity
-    value_ns: int
-
-    def __post_init__(self) -> None:
-        if type(self.identity) is not BoottimeIdentity:
-            raise ValueError('barrier requires explicit BOOTTIME identity')
-        self.identity.validate()
-        nanoseconds(self.value_ns, 'BOOTTIME barrier')
-
-
-@dataclass(frozen=True)
-class HeaderFreshness:
-    """Original driver-header age, NOT calibrated physical exposure time.
-
-    acquired_after is a provider/boot/run-scoped BOOTTIME barrier, never an
-    untagged MONOTONIC integer. Uncertainty is ceil(interval width / 2).
-    """
-    max_age_s: float
-    max_receipt_age_s: float
-    max_clock_uncertainty_s: float
-    acquired_after: Optional[BoottimeBarrier] = None
-
-    def __post_init__(self) -> None:
-        for name in ('max_age_s', 'max_receipt_age_s', 'max_clock_uncertainty_s'):
-            positive(getattr(self, name), name)
-        if self.acquired_after is not None:
-            if type(self.acquired_after) is not BoottimeBarrier:
-                raise ValueError('acquired_after requires a scoped BoottimeBarrier')
-            self.acquired_after.__post_init__()
-
-
-@dataclass(frozen=True)
-class HeaderClockIdentity:
-    protocol_version: int
-    freshness_basis: str
-    source_clock_id: str
-    source_clock_epoch: str
-    server_instance_id: str
-    preparation_id: str
-    lease_id: str
-    source_boot_id: str
-    source_identity_sha256: str
-    configuration_sha256: str
-    client_clock_id: str
-    client_boot_id: str
-    client_provider_id: str
-    client_run_id: str
-
-    @property
-    def client(self) -> BoottimeIdentity:
-        return BoottimeIdentity(self.client_boot_id, self.client_provider_id,
-                                self.client_run_id, self.client_clock_id)
-
-    def validate(self) -> None:
-        if type(self.protocol_version) is not int or self.protocol_version != 1:
-            raise ValueError('unsupported header-clock protocol')
-        if (self.freshness_basis != 'driver_header_time' or
-                self.source_clock_id != 'jetson_realtime_global_time_v1'):
-            raise ValueError('unsupported header-clock basis/source')
-        self.client.validate()
-        for name in ('source_clock_epoch', 'server_instance_id', 'preparation_id',
-                     'lease_id', 'source_boot_id'):
-            canonical_uuid(getattr(self, name), name)
-        if self.source_clock_epoch != self.lease_id:
-            raise ValueError('source epoch must equal lease ID')
-        for name in ('source_identity_sha256', 'configuration_sha256'):
-            value = getattr(self, name)
-            if type(value) is not str or len(value) != 64 or any(c not in '0123456789abcdef' for c in value):
-                raise ValueError(f'{name} must be lowercase SHA256')
-
-
-@dataclass(frozen=True)
-class HeaderClockPreparation:
-    identity: HeaderClockIdentity
-    lease_deadline_boottime_ns: int  # Remote diagnostic; never compare locally.
-    valid_after_realtime_ns: int
-    rgb_floor_stamp_ns: int
-    depth_floor_stamp_ns: int
-    rgb_floor_frame_counter: int
-    depth_floor_frame_counter: int
-    source_manifest_json: str
-
-    def validate(self) -> None:
-        import hashlib
-        import json
-        if type(self.identity) is not HeaderClockIdentity:
-            raise ValueError('preparation requires HeaderClockIdentity')
-        self.identity.validate()
-        for name in ('lease_deadline_boottime_ns', 'valid_after_realtime_ns',
-                     'rgb_floor_stamp_ns', 'depth_floor_stamp_ns'):
-            nanoseconds(getattr(self, name), name, minimum=1)
-        for name in ('rgb_floor_frame_counter', 'depth_floor_frame_counter'):
-            nanoseconds(getattr(self, name), name, minimum=1, maximum=UINT64_MAX)
-        if min(self.rgb_floor_stamp_ns, self.depth_floor_stamp_ns) <= self.valid_after_realtime_ns:
-            raise ValueError('preparation floors must follow lease entry')
-        text(self.source_manifest_json, 'source_manifest_json', 8192)
-        value = json.loads(self.source_manifest_json)
-        if not isinstance(value, dict) or json.dumps(value, sort_keys=True, separators=(',', ':'),
-                                                    allow_nan=False) != self.source_manifest_json:
-            raise ValueError('source manifest must be a canonical JSON object')
-        if hashlib.sha256(self.source_manifest_json.encode()).hexdigest() != self.identity.source_identity_sha256:
-            raise ValueError('source manifest hash mismatch')
-
-
-@dataclass(frozen=True)
-class HeaderClockReply:
-    valid: bool
-    reason: str
-    identity: HeaderClockIdentity
-    nonce: str
-    client_send_boottime_ns: int
-    source_realtime_ns: int
-    witness_sequence: int
-
-
-class CoveragePending(Unavailable):
-    """No strict closed interval for this original header in retained evidence."""

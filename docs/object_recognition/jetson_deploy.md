@@ -9,6 +9,7 @@ Jetson 运行已知 KettleBlack mesh 的 FoundationPose 服务：输入是既有
 ## 使用前准备
 
 - 既有 D435 驱动与容器 `fp_scene03_trt107_isaac_ros32` 已在运行；本服务在同一个容器内执行，不启动第二个相机驱动。
+- 当前 isolated `kettleblack.json` 绑定 **848×480@30 彩色流与完整 CameraInfo 标定**，Depth 为 640×480。启动识别前必须核对实际 CameraInfo 与 pinned calibration 完整匹配，不能只检查分辨率。若相机当前输出 640×480 彩色流，应在明确的维护窗口内仅调整本次 camera 进程，并保持 `publish_tf=false`；标定仍不匹配时停止，不绕过校验。
 - 物体米制 mesh、相机标定与 strict FP32/noTF32 TensorRT engines 已在服务端配置中就位。
 - Workstation 已加载与 Jetson 一致的 `fp107_interfaces`，两侧使用相同的 DDS domain。
 - 相机帧经 shared-memory transport 到达容器，要求进程以 uid/gid 1000 运行，与 host 相机进程同 uid；下面的启动命令已按此执行。
@@ -58,7 +59,7 @@ initialize_frame0() → registration → seed handoff → first tracking（初�
 
 ## 失败与恢复
 
-新 session 需要新 snapshot 与新 prompt，旧帧的 prompt 会被拒绝。异常或 reset 之后重新初始化；旧位姿不能当作新结果继续使用。
+新 session 需要新 snapshot 与新 prompt，旧帧的 prompt 会被拒绝。实际 CameraInfo 与配置中的完整标定不一致时，服务在 snapshot 和 SAM 之前报 `InitializationFailed: current CameraInfo changed (full calibration mismatch)`；应恢复匹配的相机配置后新建 session，不能忽略该错误。异常或 reset 之后重新初始化；旧位姿不能当作新结果继续使用。
 
 ## 当前使用限制
 

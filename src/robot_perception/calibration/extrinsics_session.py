@@ -8,7 +8,7 @@ import cv2
 import numpy as np
 
 from .common import read_json, require, write_json
-from .extrinsics import (camera_info, defaults, digest, planar_candidates, profile, solve, solve_inputs,
+from .extrinsics import (_solve, camera_info, defaults, digest, planar_candidates, profile, solve_inputs,
                         validate_config, validate_header, validate_reference)
 
 
@@ -207,20 +207,23 @@ class Session:
                 "samples": self.samples, "split_freeze": self.split_freeze}
 
     def freeze_splits(self):
+        """Validate once and return solve inputs for immediate use or a private snapshot."""
         self.validate()
-        solve_inputs(self.config, self.samples)
+        inputs = solve_inputs(self.config, self.samples)
         if self.split_freeze is None:
             self.split_freeze = {"declared_unix_ns": time.time_ns(),
                                  "protocol_record": self.config["thresholds"]["record"],
                                  "assignments": {s["id"]: s["split"] for s in self.samples},
                                  "note": "Frozen before first solve attempt. Repeated evaluation is not fresh independent acceptance."}
             self.invalidate()
+        return inputs
 
     def run_solve(self):
         self.invalidate()
-        self.freeze_splits()
-        self.validate()
-        result = solve(self.config, self.samples)
+        return self._solve_frozen(self.freeze_splits())
+
+    def _solve_frozen(self, inputs):
+        result = _solve(self.config, inputs)
         result["input_sha256"] = digest(self.inputs())
         self.result = result
         return result

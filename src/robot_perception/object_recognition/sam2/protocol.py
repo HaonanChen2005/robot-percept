@@ -2,7 +2,7 @@
 import json
 import struct
 
-from .types import Binding, Frame, Session, Snapshot, SourceTime, HeaderClockIdentity
+from ..types import Binding, Frame, Session, Snapshot, SourceTime
 
 HEADER_LIMIT = 32768
 VERSION = 1
@@ -44,10 +44,6 @@ def snapshot_from_header(header, data):
     values['session'] = Session(**values['session'])
     values['binding'] = Binding(**values['binding'])
     source = dict(values['source'])
-    if source.get('header_clock') is not None:
-        if type(source['header_clock']) is not dict:
-            raise ValueError('nested header_clock must be an identity object')
-        source['header_clock'] = HeaderClockIdentity(**source['header_clock'])
     values['source'] = SourceTime(**source)
     snapshot = Snapshot(Frame(**values), data)
     snapshot.validate()

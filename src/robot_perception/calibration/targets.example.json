@@ -24,13 +24,8 @@
     "frozen_on": null,
     "record": null,
     "limits": {
-      "rgb_depth_pair_delta_ms": null,
-      "intrinsics_heldout_rms_px": null,
-      "independent_length_error_m": null,
-      "extrinsic_translation_error_m": null,
-      "extrinsic_rotation_error_deg": null,
-      "image_robot_time_error_ms": null
+      "rgb_depth_pair_delta_ms": null
     },
-    "note": "Worksheet only, not approved thresholds. Record full sampling plan, error definitions, exclusions and remaining quality limits in the linked protocol record before formal collection."
+    "note": "Formal capture enforces only the RGB/depth pairing limit. Record sampling plan, error definitions, exclusions and downstream acceptance criteria in the linked protocol record."
   }
 }

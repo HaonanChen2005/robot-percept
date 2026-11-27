@@ -4,7 +4,7 @@ import math
 from pathlib import Path
 import time
 
-from .common import CalibrationError, positive, require, vision, write_json
+from .common import positive, require, vision, write_json
 
 STREAMS = {
     "color": ("/cameras/d435/color/image_raw", "/cameras/d435/color/camera_info"),

@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """中文固定相机外参工作台。启动不连接 ROS；不控制机器人、不发布 TF。"""
-import argparse
 import copy
 import json
 from pathlib import Path
@@ -12,7 +11,7 @@ import numpy as np
 from PyQt5 import QtCore, QtGui, QtWidgets as W
 
 from ..calibration.common import read_json, require
-from ..calibration.extrinsics import defaults, detect, digest, validate_config
+from ..calibration.extrinsics import detect, digest, validate_config
 from ..calibration.extrinsics_session import Session, load_offline, png_image, validate_packet
 
 
@@ -61,16 +60,17 @@ class Detector(threading.Thread):
 
 class Solver(threading.Thread):
     """Solve a private snapshot; main thread accepts only an unchanged input digest."""
-    def __init__(self, session, revision):
+    def __init__(self, session, revision, inputs):
         super().__init__(name="extrinsics-solver", daemon=False)
-        self.session = copy.deepcopy(session)
+        # Copy together to preserve sample references within the validated inputs.
+        self.session, self.inputs = copy.deepcopy((session, inputs))
         self.revision = revision
         self.input_sha256 = digest(session.inputs())
         self.result = self.error = None
 
     def run(self):
         try:
-            self.result = self.session.run_solve()
+            self.result = self.session._solve_frozen(self.inputs)
         except Exception as exc:
             self.error = str(exc)
 
@@ -78,7 +78,6 @@ class Solver(threading.Thread):
 class Window(W.QMainWindow):
     def __init__(self, session=None, simple=False):
         super().__init__()
-        self.simple = simple
         self.setWindowTitle("固定相机 → robot base 外参 · candidate / 未实装验收")
         self.resize(1220, 900)
         self.session = session or Session()
@@ -187,7 +186,6 @@ class Window(W.QMainWindow):
 
     def _capture_tab(self):
         page = W.QWidget()
-        self.capture_page = page
         layout = W.QVBoxLayout(page)
         row = W.QHBoxLayout()
         layout.addLayout(row)
@@ -598,9 +596,9 @@ class Window(W.QMainWindow):
         self.sync_config()
         self.check_editor()
         require(self.solver is None, "求解仍在运行")
-        self.session.freeze_splits()
+        inputs = self.session.freeze_splits()
         self.invalidate_result()
-        self.solver = Solver(self.session, self.revision)
+        self.solver = Solver(self.session, self.revision, inputs)
         self.solve_button.setEnabled(False)
         self.solver.start()
         self.status.setText("后台求解中；split 已冻结。输入改变将丢弃结果。重复使用 heldout 不构成新的独立验收。")

@@ -21,13 +21,5 @@ def main(argv=None):
     return run_window(args)
 
 
-def __getattr__(name):
-    # Accessing a UI class is an explicit request for the optional Qt layer.
-    if name in {"Window", "Detector", "Solver"}:
-        from ..ui import _extrinsics_window
-        return getattr(_extrinsics_window, name)
-    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-
-
 if __name__ == "__main__":
     sys.exit(main())

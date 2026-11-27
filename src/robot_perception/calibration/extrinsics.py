@@ -289,7 +289,12 @@ def solve_inputs(config, samples):
 
 
 def solve(config, samples):
-    active, train, refs, poses = solve_inputs(config, samples)
+    return _solve(config, solve_inputs(config, samples))
+
+
+def _solve(config, inputs):
+    """Fit and evaluate inputs already checked by solve_inputs()."""
+    active, train, refs, poses = inputs
     a, c = [refs[s["id"]] for s in train], [poses[s["id"]] for s in train]
     y, diagnostics = None, {}
     if config["mode"] == "known_board":

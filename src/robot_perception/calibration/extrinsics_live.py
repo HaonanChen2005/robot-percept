@@ -3,9 +3,7 @@ from collections import deque
 import threading
 import time
 
-import cv2
-import numpy as np
-
+from .capture import decode_image
 from .common import require
 from .extrinsics import camera_info, profile, validate_header
 
@@ -95,14 +93,7 @@ class LiveSource(threading.Thread):
 
             def on_image(msg):
                 wall, mono = time.time_ns(), time.monotonic_ns()
-                require(msg.encoding in ("rgb8", "bgr8"), "Only rgb8/bgr8 supported")
-                require(msg.width > 0 and msg.height > 0 and msg.step >= msg.width * 3 and
-                        len(msg.data) == msg.step * msg.height, "Invalid RGB stride/buffer")
-                rows = np.frombuffer(bytes(msg.data), np.uint8).reshape(msg.height, msg.step)
-                image = rows[:, :msg.width * 3].copy().reshape(msg.height, msg.width, 3)
-                if msg.encoding == "rgb8":
-                    image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
-                matcher.add_image(image, header(msg), wall, mono)
+                matcher.add_image(decode_image(msg, "color"), header(msg), wall, mono)
 
             def on_info(msg):
                 wall, mono = time.time_ns(), time.monotonic_ns()

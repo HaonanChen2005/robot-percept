@@ -85,9 +85,21 @@ def add_frame(pairer, ns=1_000_000_000, offset=0):
 class ConfigTests(unittest.TestCase):
     def test_example_fails_closed(self):
         errors = config_errors(read_json(EXAMPLE), protocol=True)
-        self.assertGreater(len(errors), 12)
-        self.assertTrue(any("legacy_pattern" in error for error in errors))
-        self.assertTrue(any("square_length_m" in error for error in errors))
+        for field in ("measurement_record", "delivery_confirmed", "legacy_pattern",
+                      "square_length_m", "marker_length_m", "side_lengths_m", "approved_by",
+                      "frozen_on", "record", "rgb_depth_pair_delta_ms"):
+            with self.subTest(field=field):
+                self.assertTrue(any(field in error for error in errors))
+
+    def test_formal_capture_requires_only_consumed_pairing_limit(self):
+        cfg = config()
+        cfg["protocol"]["limits"] = {"rgb_depth_pair_delta_ms": 1.0}
+        self.assertEqual(config_errors(cfg, protocol=True), [])
+        for limits in ({}, {"rgb_depth_pair_delta_ms": None}, {"rgb_depth_pair_delta_ms": 0},
+                       {"rgb_depth_pair_delta_ms": float("inf")}):
+            cfg["protocol"]["limits"] = limits
+            self.assertEqual(config_errors(cfg, protocol=True),
+                             ["protocol.limits.rgb_depth_pair_delta_ms must be frozen before formal capture"])
 
     def test_invalid_shapes_sizes_ids_and_patterns(self):
         self.assertEqual(config_errors(config(), protocol=True), [])
@@ -240,6 +252,23 @@ class CaptureTests(unittest.TestCase):
         add_frame(pairer)
         pairer.queues["color_info"][0]["header"]["frame_id"] = "wrong"
         self.assertIsNone(pairer.pop())
+
+    def test_decode_rgb_bgr_padding_and_invalid_buffer(self):
+        msg = fake_image()
+        expected = np.arange(12, dtype=np.uint8).reshape(2, 2, 3)
+        rows = np.full((2, 8), 255, dtype=np.uint8)
+        rows[:, :6] = expected.reshape(2, 6)
+        msg.step, msg.data = 8, rows.tobytes()
+        for encoding in ("rgb8", "bgr8"):
+            msg.encoding = encoding
+            np.testing.assert_array_equal(decode_image(msg, "color"),
+                                          expected[:, :, ::-1] if encoding == "rgb8" else expected)
+        msg.step = 5
+        with self.assertRaisesRegex(CalibrationError, "step"):
+            decode_image(msg, "color")
+        msg.step, msg.data = 8, rows.tobytes()[:-1]
+        with self.assertRaisesRegex(CalibrationError, "buffer"):
+            decode_image(msg, "color")
 
     def test_decode_uint16_padding_and_endian(self):
         msg = fake_image(stream="depth")

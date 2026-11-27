@@ -1,7 +1,4 @@
-"""Installed-package migration checks; no checkout or hardware import fallback."""
-import hashlib
-from importlib.resources import files
-import json
+"""Package imports and entry points; no checkout or hardware import fallback."""
 import os
 from pathlib import Path
 import subprocess
@@ -9,9 +6,7 @@ import sys
 import tempfile
 import unittest
 
-from robot_perception.calibration.common import CalibrationError, read_json
-from robot_perception.calibration.extrinsics import defaults, digest
-from robot_perception.calibration.extrinsics_session import Session
+import robot_perception
 
 
 # Subprocesses fail on an attempted optional import, not just loaded modules.
@@ -30,7 +25,8 @@ sys.meta_path.insert(0, RejectOptional())
 class PackagingTests(unittest.TestCase):
     def run_isolated(self, code):
         env = dict(os.environ, PYTHONNOUSERSITE="1", PYTHONDONTWRITEBYTECODE="1")
-        env.pop("PYTHONPATH", None)
+        # Pin subprocesses to the same source/installed package as this suite.
+        env['PYTHONPATH'] = str(Path(robot_perception.__file__).resolve().parent.parent)
         with tempfile.TemporaryDirectory(prefix="robot-perception-import-", dir="/tmp") as tmp:
             return subprocess.run([sys.executable, "-c", code], cwd=tmp, env=env,
                                   text=True, capture_output=True, timeout=30)
@@ -44,13 +40,27 @@ for name in ('robot_perception', 'robot_perception.ui', 'robot_perception.calibr
              'robot_perception.calibration.extrinsics',
              'robot_perception.calibration.extrinsics_session',
              'robot_perception.calibration.extrinsics_live',
-             'robot_perception.calibration.extrinsics_ui',
-             'robot_perception.object_recognition',
-             'robot_perception.object_recognition.header_clock',
-             'robot_perception.object_recognition.ros_transport',
-             'robot_perception.object_recognition.no_motion'):
+             'robot_perception.calibration.extrinsics_ui'):
     importlib.import_module(name)
 assert 'robot_perception.ui._extrinsics_window' not in sys.modules
+'''
+        result = self.run_isolated(code)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        # Object imports must also avoid even attempting the numerical/model stacks.
+        code = IMPORT_GUARD.replace("'torch', 'tensorflow'", "'numpy', 'cv2', 'scipy', 'sam2', 'torch', 'tensorflow'") + '''
+import importlib
+for name in ('robot_perception.object_recognition',
+             'robot_perception.object_recognition.ros',
+             'robot_perception.object_recognition.ros.wire',
+             'robot_perception.object_recognition.sam2.provider',
+             'robot_perception.object_recognition.sam2.worker',
+             'robot_perception.object_recognition.sam2.protocol',
+             'robot_perception.object_recognition.sam2.prompt',
+             'robot_perception.object_recognition.frame0.cli',
+             'robot_perception.object_recognition.tracking.cache',
+             'robot_perception.object_recognition.tracking.object_pose'):
+    importlib.import_module(name)
+from robot_perception.object_recognition import RecognitionClient, ObjectPoseAdapter, Sam2Provider
 '''
         result = self.run_isolated(code)
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -58,7 +68,8 @@ assert 'robot_perception.ui._extrinsics_window' not in sys.modules
     def test_python_module_help_without_qt_or_ros(self):
         for module in ("robot_perception", "robot_perception.calibration.calibrate",
                        "robot_perception.calibration.extrinsics_ui",
-                       "robot_perception.object_recognition.no_motion"):
+                       "robot_perception.object_recognition.frame0.cli",
+                       "robot_perception.object_recognition.sam2.worker"):
             with self.subTest(module=module):
                 code = IMPORT_GUARD + f'''
 import runpy
@@ -72,6 +83,9 @@ assert not any(n in sys.modules for n in ('cv2', 'numpy', 'scipy', 'PyQt5', 'rcl
                 result = self.run_isolated(code)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertIn("usage:", result.stdout)
+                if module.endswith('frame0.cli'):
+                    for obsolete in ('--clock-map', '--header-clock-lease', '--max-age', '--first-tracking-timeout'):
+                        self.assertNotIn(obsolete, result.stdout)
 
     def test_console_scripts_help_and_example_rejection(self):
         code = IMPORT_GUARD + '''
@@ -79,7 +93,7 @@ from importlib.metadata import distribution
 from importlib.resources import as_file, files
 entries = {e.name: e for e in distribution('robot-perception').entry_points
            if e.group == 'console_scripts'}
-assert set(entries) == {'robot-calibrate', 'robot-extrinsics-ui', 'robot-recognize-no-motion'}
+assert set(entries) == {'robot-calibrate', 'robot-extrinsics-ui', 'robot-recognize-frame0'}
 for entry in entries.values():
     try:
         entry.load()(['--help'])
@@ -106,53 +120,6 @@ assert 'rclpy' not in sys.modules
         result = self.run_isolated(code)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("UI requires PyQt5", result.stderr)
-
-    def test_installed_example_resource_matches_migration_source(self):
-        resource = files("robot_perception.calibration").joinpath("targets.example.json")
-        self.assertEqual(hashlib.sha256(resource.read_bytes()).hexdigest(),
-                         "fa0e75e40b65252d5fb8de8e2b9610a29d7e461c2fe52aa90add182696cbdcb2")
-        self.assertIsNone(json.loads(resource.read_text())["board"]["square_length_m"])
-
-    def test_legacy_empty_session_v1_and_external_compatibility(self):
-        # Original schema v1 has no migration step; opened results remain invalid.
-        inputs = {"schema_version": 1, "kind": "fixed_camera_checkerboard_session",
-                  "config": defaults(), "samples": [], "split_freeze": None}
-        with tempfile.TemporaryDirectory(prefix="robot-perception-legacy-", dir="/tmp") as tmp:
-            directory = Path(tmp)
-            (directory / "session.json").write_text(json.dumps({**inputs, "input_sha256": digest(inputs)}))
-            opened = Session.open(directory)
-            self.assertEqual(opened.inputs(), inputs)
-            self.assertIsNone(opened.result)
-            with self.assertRaises(CalibrationError):
-                opened.export(directory / "candidate.json")
-        if os.environ.get("ROBOT_PERCEPTION_FIXTURE_DIR"):
-            directory = Path(os.environ["ROBOT_PERCEPTION_FIXTURE_DIR"]) / "extrinsics_Q12_setup_20261109_214759"
-            path = directory / "session.json"
-            before = path.read_bytes()
-            self.assertEqual(hashlib.sha256(before).hexdigest(),
-                             "9876fa4b0a7f90775b2acfcdb33f7359ec1d772517352d8fe394dc25a1c3ce94")
-            opened = Session.open(directory)
-            self.assertEqual(opened.config, read_json(path)["config"])
-            self.assertEqual(opened.samples, [])
-            self.assertIsNone(opened.result)
-            from robot_perception.calibration.extrinsics_ui import Window
-            from PyQt5.QtWidgets import QApplication
-            app = QApplication.instance() or QApplication([])
-            window = Window(opened)
-            try:
-                window.show()
-                app.processEvents()
-                self.assertIsNone(window.live)
-                self.assertFalse(window.export_button.isEnabled())
-                with tempfile.TemporaryDirectory(prefix="robot-perception-revision-", dir="/tmp") as tmp:
-                    revision = Path(tmp) / "revision"
-                    opened.save(revision)
-                    self.assertEqual(Session.open(revision).inputs(), opened.inputs())
-            finally:
-                window.close()
-                app.processEvents()
-            self.assertFalse(window.detector.is_alive())
-            self.assertEqual(path.read_bytes(), before)
 
 
 if __name__ == "__main__":

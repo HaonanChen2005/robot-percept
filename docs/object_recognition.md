@@ -21,10 +21,10 @@ import os
 from pathlib import Path
 import tempfile
 
-from robot_perception.object_recognition import Frame0Limits, RecognitionClient
-from robot_perception.object_recognition.no_motion import CurrentSnapshotPrompt
-from robot_perception.object_recognition.ros_transport import RosTransport
-from robot_perception.object_recognition.sam2_provider import Sam2Config, Sam2Provider
+from robot_perception.object_recognition import (
+    CurrentSnapshotPrompt, Frame0Limits, RecognitionClient, Sam2Config, Sam2Provider,
+)
+from robot_perception.object_recognition.ros import RosTransport
 
 limits = Frame0Limits(timeout_s=240.0, mask_timeout_s=120.0, cleanup_timeout_s=15.0)
 sam = Sam2Provider(Sam2Config(

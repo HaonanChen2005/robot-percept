@@ -242,8 +242,12 @@ class SessionTests(unittest.TestCase):
 
     def test_split_frozen_before_first_fit(self):
         session, _, _ = fixture()
-        session.run_solve()
+        with patch("robot_perception.calibration.extrinsics_session._solve", side_effect=ValueError("fit failed")):
+            with self.assertRaisesRegex(ValueError, "fit failed"):
+                session.run_solve()
+        self.assertIsNone(session.result)
         self.assertEqual(session.split_freeze["assignments"]["000000"], "train")
+        session.run_solve()
         with self.assertRaisesRegex(CalibrationError, "Split frozen"):
             session.update(0, split="heldout")
         session.samples[0]["split"] = "heldout"
@@ -423,7 +427,7 @@ class QtTests(unittest.TestCase):
         self.assertIsNone(window.solver)
 
     def test_offline_buttons_and_workers_close(self):
-        from robot_perception.calibration.extrinsics_ui import Window
+        from robot_perception.ui._extrinsics_window import Window
         from PyQt5 import QtWidgets as W
         window = Window(Session(config()))
         try:
@@ -479,7 +483,7 @@ class QtTests(unittest.TestCase):
     @unittest.skipUnless(os.environ.get("ROBOT_PERCEPTION_FIXTURE_DIR"),
                          "Set ROBOT_PERCEPTION_FIXTURE_DIR to external read-only vision_calibration data")
     def test_local_real_diagnostic_import_preview_only(self):
-        from robot_perception.calibration.extrinsics_ui import Window
+        from robot_perception.ui._extrinsics_window import Window
         base = Path(os.environ["ROBOT_PERCEPTION_FIXTURE_DIR"]) / "board_diagnostic_20261109_210647"
         window = Window()
         try:
@@ -502,7 +506,7 @@ class QtTests(unittest.TestCase):
             self.app.processEvents()
 
     def test_eye_to_hand_offscreen_solve_export(self):
-        from robot_perception.calibration.extrinsics_ui import Window
+        from robot_perception.ui._extrinsics_window import Window
         from PyQt5 import QtWidgets as W
         session, x, y = fixture("eye_to_hand")
         window = Window(session)
@@ -524,22 +528,30 @@ class QtTests(unittest.TestCase):
             self.app.processEvents()
 
     def test_async_solve_discards_changed_inputs(self):
-        from robot_perception.calibration.extrinsics_ui import Window
-        session, _, _ = fixture()
-        window = Window(session)
-        try:
-            window.solve_button.click()
-            window.thresholds["rotation_deg"].setText("1.0")
-            self.wait_solver(window)
-            self.assertIsNone(window.session.result)
-            self.assertFalse(window.export_button.isEnabled())
-            self.assertIn("过期", window.status.text())
-        finally:
-            window.close()
-            self.app.processEvents()
+        from robot_perception.ui._extrinsics_window import Window
+        for change in ("widget_revision", "input_digest"):
+            with self.subTest(change=change):
+                session, _, _ = fixture()
+                window = Window(session)
+                try:
+                    window.solve_button.click()
+                    if change == "widget_revision":
+                        window.thresholds["rotation_deg"].setText("1.0")
+                    else:
+                        revision = window.revision
+                        window.session.samples[0]["reference"]["matrix"][0][3] += .1
+                        self.assertEqual(window.revision, revision)
+                        self.assertNotEqual(window.solver.session.samples[0], window.session.samples[0])
+                    self.wait_solver(window)
+                    self.assertIsNone(window.session.result)
+                    self.assertFalse(window.export_button.isEnabled())
+                    self.assertIn("过期", window.status.text())
+                finally:
+                    window.close()
+                    self.app.processEvents()
 
     def test_solve_export_and_immediate_widget_invalidation(self):
-        from robot_perception.calibration.extrinsics_ui import Window
+        from robot_perception.ui._extrinsics_window import Window
         from PyQt5 import QtWidgets as W
         session, x, _ = fixture()
         window = Window(session)

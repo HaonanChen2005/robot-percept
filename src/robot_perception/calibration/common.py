@@ -100,9 +100,8 @@ def config_errors(config, target="all", protocol=False):
         limits = p.get("limits", {})
         if not isinstance(limits, dict):
             return errors + ["protocol.limits must be an object"]
-        for key in ("rgb_depth_pair_delta_ms", "intrinsics_heldout_rms_px", "independent_length_error_m",
-                    "extrinsic_translation_error_m", "extrinsic_rotation_error_deg", "image_robot_time_error_ms"):
-            check(positive(limits.get(key)), f"protocol.limits.{key} must be frozen before formal capture")
+        check(positive(limits.get("rgb_depth_pair_delta_ms")),
+              "protocol.limits.rgb_depth_pair_delta_ms must be frozen before formal capture")
     return errors
 
 

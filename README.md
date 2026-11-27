@@ -1,71 +1,76 @@
 # robot-perception
 
-Tianji 机器人相机标定与物体感知的 Python package。头部 D435 的外参已于 2026-11-10 完成并由用户签收：结果见 [extrinsics_base_link_20261110.json](config/cameras/d435/extrinsics_base_link_20261110.json)，方法与验证见[头部 D435 相机标定](docs/calibration/d435_head.md)。KettleBlack session API、SAM2.1 与无运动调用的使用方法和验证边界见[物体识别与位姿 API](docs/object_recognition.md)；production live、real tracking、跨主机时序和精度尚未验收。包内工具不控制机器人、不发布 TF、不启动相机驱动。
+本仓库是 Tianji 机器人视觉工具的 Python package，覆盖两部分：头部 D435 相机标定，以及 workstation 上的物体识别——由本地 SAM2.1 生成 mask、Jetson 上的 FoundationPose 服务完成 registration 与 tracking。头部 D435 的当前外参结果见 [extrinsics_base_link_20261110.json](config/cameras/d435/extrinsics_base_link_20261110.json)。包内工具只发起采集与识别请求，不控制机器人、不发布 TF、不启动相机驱动。
 
-## 离线安装
+物体位姿测量有两条入口。一次性 frame0 测量在物体与相机静止时冻结一张 RGB-D、做一次 registration，返回物体的 position 与 quaternion，适合任务初始化或维护性核对；persistent `ObjectPoseAdapter` 在初始化后由 native tracking 随新 RGB-D 持续更新，policy rollout 中逐拍读取最新观测。两条入口返回的都是物体 mesh 原点（original_mesh_origin）在 `base_link` 中的位姿，不是 grasp point，也不构成运动授权。
 
-要求 Python 3.10+、NumPy 1.x、OpenCV contrib 与 SciPy，界面另需 PyQt5。下面的命令用 `--system-site-packages` venv 复用系统已装的依赖，不下载、不升级，也不修改全局环境。
+## 仓库结构
 
-```bash
-# 在仓库目录执行；source copy、venv、wheel 和验证产物均放到新的仓库外目录
-export PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1
-unset PYTHONPATH PYTHONHOME
-export ROBOT_PERCEPTION_REPO="$PWD"
-export ROBOT_PERCEPTION_BUILD="$(mktemp -d /tmp/robot-perception-build.XXXXXX)"
-mkdir -p "$ROBOT_PERCEPTION_BUILD/source" "$ROBOT_PERCEPTION_BUILD/wheels" "$ROBOT_PERCEPTION_BUILD/outside"
-tar -C "$ROBOT_PERCEPTION_REPO" \
-  --exclude='__pycache__' --exclude='*.pyc' --exclude='*.egg-info' \
-  -cf - src docs setup.cfg pyproject.toml MANIFEST.in README.md provenance.json |
-  tar -C "$ROBOT_PERCEPTION_BUILD/source" -xf -
-/usr/bin/python3 -m venv --system-site-packages "$ROBOT_PERCEPTION_BUILD/venv"
-"$ROBOT_PERCEPTION_BUILD/venv/bin/python" -m pip wheel --no-index --no-cache-dir --no-build-isolation --no-deps \
-  --wheel-dir "$ROBOT_PERCEPTION_BUILD/wheels" "$ROBOT_PERCEPTION_BUILD/source"
-"$ROBOT_PERCEPTION_BUILD/venv/bin/python" -m pip install --no-index --no-cache-dir --no-build-isolation --no-deps --no-compile \
-  "$ROBOT_PERCEPTION_BUILD/wheels/robot_perception-0.1.0-py3-none-any.whl"
-source "$ROBOT_PERCEPTION_BUILD/venv/bin/activate"
-cd "$ROBOT_PERCEPTION_BUILD/outside"
-robot-calibrate --help
+```text
+robot-perception/
+├── src/robot_perception/     # Python package
+│   ├── calibration/          # 标定 CLI、固定相机几何、session 采集与离线诊断
+│   ├── object_recognition/   # 物体识别 client 与公共类型
+│   │   ├── frame0/           # 一次性位姿测量的命令行入口
+│   │   ├── ros/              # ROS transport 集成
+│   │   ├── sam2/             # SAM2.1 mask provider 与 prompt 交换
+│   │   └── tracking/         # persistent ObjectPoseAdapter 与观测缓存
+│   └── ui/                   # 可选的 PyQt5 标定界面
+├── tests/
+│   ├── calibration/          # 标定回归测试
+│   ├── object_recognition/   # 识别链路回归测试
+│   └── packaging/            # 打包与 entry point 测试
+├── config/                   # 版本化的相机、标定板与 DDS 配置
+├── docs/                     # 使用说明与专项文档
+├── data/                     # 保留的标定证据、测试 fixtures 与 KettleBlack 模型资产
+└── out/                      # 保留的报告交付物
 ```
 
-注意：本机 user-site 中的 NumPy 2 与 apt OpenCV 的 ABI 不兼容，所以必须设置 `PYTHONNOUSERSITE=1`，并用 `/usr/bin/python3` 创建环境。apt OpenCV 没有 pip 元数据，pip 不会把它识别为 `opencv-contrib-python`，因此安装使用 `--no-deps`。数值核心不加载 Qt、ROS 或模型；需要订阅相机的命令使用操作人员显式加载的 system ROS。
+`config/` 中各项配置的状态与用法见 [config/README.md](config/README.md)。新的大型采集、模型权重和运行结果放在仓库外的 `robot-perception-data/`，不进入 Git。
 
-## 标定用到的命令
+## 安装
 
-- `robot-extrinsics-ui`：中文 PyQt5 界面，实时订阅已有的 D435 彩色流并检测棋盘，样本表显示每幅的 PnP 重投影 RMS；本次用于检查出厂内参。
-- `robot-calibrate rgbd-snapshot`：从已在运行的驱动采集有限帧彩色与原生深度，连同 CameraInfo 和 `/tf_static` 一起保存；必须显式加 `--subscribe` 才会订阅。
-- `robot-calibrate arm-check`：离线读取快照、天机关节状态和厂商 URDF，生成机械臂叠图、深度残差图和相机修正量估计。
-
-后两个命令的参数和输出见[机械臂叠图检查](docs/calibration/arm_overlay_check.md)。包内其余命令（`check-config`、`capture`、`intrinsics`、`detect-tags`、`ee-reference`）和界面中的已知板 / eye-to-hand 求解本次标定没有使用，用法见各自的 `--help`。
-
-## 配置、数据与测试
-
-仓库按以下职责维护：
-
-- `src/robot_perception/`：Python package，包含标定与 workstation 物体识别 client。
-- `tests/`：developer regression；各 flat test file 的物体识别覆盖见[测试计划](docs/object_recognition/testing.md)。
-- `config/`：版本化的相机、标定板、DDS 与已标定输入，说明见 [config/README.md](config/README.md)。
-- `data/`：保留的 fixtures、标定证据和可复用资产。`data/vision_calibration/` 已纳入 Git，包含真实棋盘诊断 `board_diagnostic_20261109_210647/`、旧版空 session fixture `extrinsics_Q12_setup_20261109_214759/` 和完整外参复核记录 `extrinsics_recheck_20261110_2102/`；`scene_03` 的完整 20 帧 RGB-D raw replay 也保留用于历史复现。
-- `docs/`：使用说明、当前接口边界与历史方案。
-- `out/`：保留的报告交付物与图像；`weekly_report_20261112/report.md` 汇总 scene_03 至 scene_14 共 12 组 train/heldout 结果，并引用 scene_10、scene_03、scene_08、scene_14 示例。
-
-新的大型采集、模型权重和运行结果放在仓库外的 `robot-perception-data/`。Git 的 tracked/ignored 状态只说明版本管理，不代表保留或删除许可；已有数据、报告和图像按上述用途保留，凭据不进仓库。
+要求 Python 3.10+、NumPy 1.x、OpenCV contrib 与 SciPy；标定界面另需 PyQt5。本机 user-site 中的 NumPy 2 与 apt OpenCV 的 ABI 不兼容，因此本机使用本仓库时须设置 `PYTHONNOUSERSITE=1`。
 
 ```bash
-# 在已安装 wheel 的环境、仓库外 cwd 执行；关闭继承的 ROS/model opt-ins
-for name in ${!FP107_RUN_@}; do unset "$name"; done
-export ROBOT_PERCEPTION_FIXTURE_DIR="$ROBOT_PERCEPTION_REPO/data/vision_calibration"
-export ROBOT_PERCEPTION_TIANJI_URDF='/home/daisy/regrind-vision-deploy/REGRIND/docs/vision-deploy/Marvin+pro_V3.0_M6_696_SHW5G_TJgripper+urdf.zip'
-QT_QPA_PLATFORM=offscreen python -m unittest discover -s "$ROBOT_PERCEPTION_REPO/tests" -v
+export PYTHONNOUSERSITE=1
+/usr/bin/python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+pip install --no-deps .
 ```
 
-设置 `ROBOT_PERCEPTION_FIXTURE_DIR` 可运行真实图像测试，设置 `ROBOT_PERCEPTION_TIANJI_URDF` 可运行 2 项厂商 URDF 测试；设置了但文件缺失或损坏时测试失败，不会悄悄 skip。上述默认命令不连接 ROS 或硬件；CPU/fake、显式 opt-in 的 localhost ROS、recorded GPU 与未来 public-interface 验收的分层见[物体识别测试计划](docs/object_recognition/testing.md)，API 约定见[物体识别与位姿 API](docs/object_recognition.md)。
+`--system-site-packages` 复用系统已装的 NumPy 与 OpenCV；apt OpenCV 没有 pip 元数据，pip 不会把它识别为 `opencv-contrib-python`，所以安装使用 `--no-deps`。Package 的 import 不加载 Qt、ROS 或模型，这些只在显式使用对应入口时加载。
 
-## 部署与感知路线
+## 使用入口
 
-[部署与感知路线](docs/vision_deployment_plan.md) 记录既有数据流和路线；当前 session API 的实际用法、recorded 证据与 live 缺口以[物体识别与位姿 API](docs/object_recognition.md)为准。算法选型见[物体识别与位姿估计：候选方案评估](docs/object_recognition/algorithm_options.md)，原始任务需求见[水壶识别计划](docs/object_recognition/kettleblack_plan.md)。
+安装后提供三个命令：
 
-## 来源与授权
+- `robot-calibrate`：标定 CLI。`rgbd-snapshot` 从已在运行的 D435 驱动采集有限帧彩色与原生深度，`arm-check` 离线生成机械臂叠图与深度残差诊断；完整子命令见 `robot-calibrate --help`，叠图检查的用法见[机械臂叠图检查](docs/calibration/arm_overlay_check.md)。
+- `robot-extrinsics-ui`：PyQt5 界面，实时订阅 D435 彩色流并检测棋盘，用于内参检查与外参核对。
+- `robot-recognize-frame0`：一次性 frame0 位姿测量，要求 Jetson FoundationPose 服务已在运行且本机已准备 SAM2.1 资产；参数见 `robot-recognize-frame0 --help`。
 
-迁移来源与源文件 SHA 见 [provenance.json](provenance.json)。本仓库维护上述标定与 workstation 物体识别实现；REGRIND 中的旧脚本已删除。
+Python 调用的公共入口从 `robot_perception.object_recognition` 导出：一次性测量用 `RecognitionClient`，persistent 读取用 `ObjectPoseAdapter`，SAM 侧用 `Sam2Provider`／`Sam2Config` 生成 mask、`CurrentSnapshotPrompt` 为当前 frozen snapshot 提供 prompt。完整可运行的示例与 prompt 目录约定见[物体识别与位姿 API](docs/object_recognition.md)和 [sim2real 位姿接口](docs/object_recognition/object_pose.md)。
 
-本仓库尚无开源 license，不赋予 MIT 或其他开源授权，也不包含 vendor 源码。创建远端、公开发布和 license 选择均须另行批准。
+## 测试
+
+```bash
+PYTHONNOUSERSITE=1 python -m unittest discover -s tests -v
+```
+
+默认只运行不连接硬件的 unit 与 packaging 测试。localhost ROS 集成与真实图像 fixtures 是 opt-in，对应的环境变量开关见 `tests/` 源码中的 skip 条件。
+
+## 文档与验证边界
+
+专项文档：
+
+- [物体识别与位姿 API](docs/object_recognition.md)：一次性 frame0 测量的完整用法、prompt 约定与输出含义。
+- [sim2real 位姿接口](docs/object_recognition/object_pose.md)：persistent `ObjectPoseAdapter` 的调用顺序与重测语义。
+- [Jetson frame0 部署](docs/object_recognition/jetson_deploy.md)：Jetson FoundationPose 服务的准备与启动。
+- [头部 D435 相机标定](docs/calibration/d435_head.md)与[机械臂叠图检查](docs/calibration/arm_overlay_check.md)：标定方法、结果与诊断工具。
+- 附加材料：[候选方案评估](docs/object_recognition/algorithm_options.md)、[水壶识别计划](docs/object_recognition/kettleblack_plan.md)、[部署与感知路线](docs/vision_deployment_plan.md)。
+
+真实 one-shot 与 persistent 短测都曾在真实 Jetson 链路上跑通；本轮精简重组后尚未在真实 Jetson 上重跑。完整 30 Hz policy rollout、动态精度、freshness 认证与长期稳定均未验收；返回的物体位姿不构成精度认证或运动授权。
+
+## 授权
+
+本仓库当前没有开源 license；创建远端与公开发布须另行批准。
