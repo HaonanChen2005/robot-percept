@@ -11,6 +11,47 @@ description: 在 robot-perception 中直接使用一次性 robot-recognize-frame
 
 Jetson coordinator、D435 和匹配当前 wire schema 的 `fp107_interfaces` 已由部署方启动。当前实验使用 `ROS_DOMAIN_ID=10`；client 不启动服务或相机，也不控制机器人。
 
+### 相机启动设置
+
+部署方启动或重配 D435 时使用以下 requested profile 和 TF 设置：
+
+```bash
+-p publish_tf:=false \
+-p rgb_camera.color_profile:=848,480,60 \
+-p depth_module.depth_profile:=640,480,60
+```
+
+RGB 为 848×480，Depth 为 640×480；60/60 是请求 profile，实际输入率可以波动。两路完整 `CameraInfo` 必须与当前 `kettleblack.json` 的 pinned calibration 匹配，不能只核对分辨率。出现 `full calibration mismatch` 时停止初始化并修正相机配置，不绕过校验。
+
+D435、Jetson coordinator/native 和 Workstation client 使用相同 domain 与 RMW：
+
+```bash
+export ROS_DOMAIN_ID=10 ROS_LOCALHOST_ONLY=0
+export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+```
+
+Workstation 另外使用本机 Fast DDS profile；不要把该 Workstation 路径套用到 Jetson：
+
+```bash
+export FASTRTPS_DEFAULT_PROFILES_FILE=/home/daisy/robot-perception/config/cameras/d435/fastdds_workstation.xml
+```
+
+不要修改或停止 domain 0 的 robot/teleop。
+
+在既有容器 `fp_scene03_trt107_isaac_ros32` 内，Jetson coordinator 使用以下 isolated install 和配置，进程以 uid/gid 1000 运行：
+
+```bash
+FP107_INSTALL=/home/nvidia/foundationpose/results/object-pose-notf-build-20261126T113142Z-executor/install
+source /opt/ros/humble/setup.bash
+source /home/nvidia/foundationpose/workspace/install/local_setup.bash
+source "$FP107_INSTALL/local_setup.bash"
+
+ros2 launch fp107_object_perception object_perception.launch.py \
+  configuration:="$FP107_INSTALL/fp107_object_perception/share/fp107_object_perception/config/kettleblack.json"
+```
+
+该配置包含 native `publish_tf=false`。启动上述命令的 shell 同样需要 domain 10 和 Fast DDS 环境；不要启动第二个 D435 或第二个 `/fp107` coordinator。
+
 每次初始化使用新 prompt directory，并根据本次 frozen snapshot 提供 box 或 labelled points。旧 snapshot、prompt、mask 和位姿不能作为新测量。
 
 共享构造代码：
