@@ -49,7 +49,7 @@ pip install --no-deps .
 - `robot-extrinsics-ui`：PyQt5 界面，实时订阅 D435 彩色流并检测棋盘，用于内参检查与外参核对。
 - `robot-recognize-frame0`：一次性 frame0 位姿测量，要求 Jetson FoundationPose 服务已在运行且本机已准备 SAM2.1 资产；参数见 `robot-recognize-frame0 --help`。
 
-Python 调用的公共入口从 `robot_perception.object_recognition` 导出：一次性测量用 `RecognitionClient`，persistent 读取用 `ObjectPoseAdapter`，SAM 侧用 `Sam2Provider`／`Sam2Config` 生成 mask、`CurrentSnapshotPrompt` 为当前 frozen snapshot 提供 prompt。完整可运行的示例与 prompt 目录约定见[物体识别与位姿 API](docs/object_recognition.md)和 [sim2real 位姿接口](docs/object_recognition/object_pose.md)。
+Python 调用的公共入口从 `robot_perception.object_recognition` 导出：一次性测量用 `RecognitionClient`，persistent 读取用 `ObjectPoseAdapter`，SAM 侧用 `Sam2Provider`／`Sam2Config` 生成 mask、`CurrentSnapshotPrompt` 为当前 frozen snapshot 提供 prompt。完整可运行的示例与 prompt 目录约定见 [FoundationPose 使用 skill](.pi/skills/foundationpose-usage/SKILL.md)和 [sim2real 位姿接口](docs/object_recognition/object_pose.md)。
 
 ## 测试
 
@@ -63,11 +63,12 @@ PYTHONNOUSERSITE=1 python -m unittest discover -s tests -v
 
 专项文档：
 
-- [物体识别与位姿 API](docs/object_recognition.md)：一次性 frame0 测量的完整用法、prompt 约定与输出含义。
+- [FoundationPose 使用 skill](.pi/skills/foundationpose-usage/SKILL.md)：一次性与 persistent 调用、prompt 约定、相机/DDS 设置和 Jetson 配置。
 - [sim2real 位姿接口](docs/object_recognition/object_pose.md)：persistent `ObjectPoseAdapter` 的调用顺序与重测语义。
 - [Jetson frame0 部署](docs/object_recognition/jetson_deploy.md)：Jetson FoundationPose 服务的准备与启动。
 - [头部 D435 相机标定](docs/calibration/d435_head.md)与[机械臂叠图检查](docs/calibration/arm_overlay_check.md)：标定方法、结果与诊断工具。
-- 附加材料：[候选方案评估](docs/object_recognition/algorithm_options.md)、[水壶识别计划](docs/object_recognition/kettleblack_plan.md)、[部署与感知路线](docs/vision_deployment_plan.md)。
+- [剪刀识别当前状态](docs/object_recognition/scissors_status.md)：KettleBlack 任务已关闭；Scissors 当前 canonical 1x 实测的三次 registration 结果、同帧 joint candidate 与后续边界，XY scaled 版本留作打印后的后续目标。
+- 附加材料：[候选方案评估](docs/object_recognition/algorithm_options.md)、[水壶识别计划](docs/object_recognition/kettleblack_plan.md)、[剪刀识别实施方案](docs/object_recognition/scissors_recognition.md)、[剪刀 sim2real 接入说明](docs/object_recognition/scissors_sim2real.md)、[部署与感知路线](docs/vision_deployment_plan.md)。
 
 真实 one-shot 与 persistent 短测都曾在真实 Jetson 链路上跑通；本轮精简重组后尚未在真实 Jetson 上重跑。完整 30 Hz policy rollout、动态精度、freshness 认证与长期稳定均未验收；返回的物体位姿不构成精度认证或运动授权。
 

@@ -10,7 +10,7 @@
 
 **标定**：内参采用出厂值（fx 603.646、fy 603.362、cx 430.930、cy 245.467，D=0），经 19 幅手持棋盘检查后采用。外参由厂商 URDF、Intel D435 机械模型和驱动出厂 TF 拼接，经两个静态姿态的双臂叠图与原生深度核对后由用户签收，结果见 [extrinsics_base_link_20261110.json](../config/cameras/d435/extrinsics_base_link_20261110.json)，适用范围为头部固定、静态使用。工具包括 `robot-extrinsics-ui`、`rgbd-snapshot`、`arm-check`、`urdf_fk`；设置两个测试环境变量后，89 项测试全部通过。部署 DDS 修复已提交 GitLab `dev` 的 `0c5a648`。
 
-**文档与模型资源**：当前首选任务见[水壶识别计划](object_recognition/kettleblack_plan.md)；算法候选与验证顺序见[物体识别与位姿估计：候选方案评估](object_recognition/algorithm_options.md)，早期深度调研见[相机场景候选技术栈扫描](object_recognition/camera_scenario_scan.md)。CAPTRA 官方代码和 SAPIEN 预训练权重已恢复到本机，供后续 articulated 扩展使用；权重尚未在本机 D435 数据上运行，详见下文"CAPTRA 模型资源"。
+**文档与模型资源**：已关闭的 KettleBlack 任务记录见[水壶识别计划](object_recognition/kettleblack_plan.md)；当前 Scissors 实测结果与边界见[剪刀识别当前状态](object_recognition/scissors_status.md)，识别链路与验证顺序见[剪刀识别实施方案](object_recognition/scissors_recognition.md)，部署输入契约见[剪刀 sim2real 接入说明](object_recognition/scissors_sim2real.md)。算法候选与验证顺序见[物体识别与位姿估计：候选方案评估](object_recognition/algorithm_options.md)，早期深度调研见[相机场景候选技术栈扫描](object_recognition/camera_scenario_scan.md)。CAPTRA 的 SAPIEN 预训练权重归档与官方 README 已恢复到本机，供后续 articulated 扩展评估；可运行 source/environment 尚未确认，权重尚未在本机 D435 数据上运行，详见下文"CAPTRA 模型资源"。
 
 ## 数据流
 
@@ -19,7 +19,7 @@ D435 → Jetson 驱动 → /cameras/d435/{color,depth} + /tf_static
         ↓ Fast DDS（domain 0）
 workstation / robot-perception
         ├─ 标定：内参检查、外参拼接与叠图核对（已完成）
-        └─ 物体感知：detection / segmentation / 6D pose / tracking（未实现）
+        └─ 物体感知：part segmentation / single-rigid 6D registration 已实测；persistent tracking 未验收
 
 任务侧（tianji-wuji-retargeting 部署仓库）
         └─ 数据采集：observation.rgb.head = D435 彩色，observation.depth.head = D435 深度
@@ -29,7 +29,7 @@ workstation / robot-perception
 
 - **A. 标定包迁移**：已完成。标定代码只在本仓库维护，REGRIND 中的旧脚本已删除。
 - **外参**：已完成并签收，范围限定为头部固定、静态使用；时间同步未验证。
-- **B. 物体感知离线基线**：未开始，当前首选刚性水壶，实施顺序见[水壶识别计划](object_recognition/kettleblack_plan.md)和下文“验证逻辑与证据口径”。开始前需由用户冻结数据集与 train/heldout 划分、模型及 license、GPU 与下载预算、数值阈值。先选一个可核验的基线，不叠加多个模型；model-based pose 先用人工核对的 mask 和米制 mesh 单独检查位姿，再接入自动分割。
+- **B. 物体感知离线基线**：KettleBlack 任务已关闭；Scissors 已使用 canonical 1x 原版剪刀完成 bottom frame0、top frame0 与同帧双 part 三次真实 registration，结果与边界见[剪刀识别当前状态](object_recognition/scissors_status.md)。后续实施顺序见[剪刀识别实施方案](object_recognition/scissors_recognition.md)和下文“验证逻辑与证据口径”。正式对比前需由用户冻结数据集与 train/heldout 划分、模型及 license、GPU 与下载预算、数值阈值。先选一个可核验的基线，不叠加多个模型；model-based pose 先用人工核对的 mask 和米制 mesh 单独检查位姿，再接入自动分割。
 - **C. 消费者接入**：标定文档已切换到本仓库；物体观测与实时接入未实施，实时部分须另行批准 camera-only 工单。每条观测需包含源时间戳与 clock domain、frame_id、内参/标定/算法/资产版本、object ID 和有效性或失败原因；过期、丢失或未标定的观测标为无效，不用 identity pose 填充。
 
 ## 视觉测试物料与测量
@@ -48,10 +48,10 @@ workstation / robot-perception
 
 按“先分割、再位姿、后集成”的顺序验证，每一步只更换一个主要变量，便于区分分割、位姿和接口问题。
 
-- **B1：SAM 3 文本分割**。在真实 D435 图像上验证水壶的零样本 mask，记录实例选择、把手/壶盖/壶身边界完整性、失败类型和单帧延迟。
-- **B2：Eagle 回退**。只在 SAM 3 定位失败的样本上测试 Eagle box → SAM 3，确认有稳定收益才保留。
-- **B3：FoundationPose 根位姿**。先用人工确认的 mask 验证水壶米制 mesh、深度和位姿链路，再接入自动 mask；用留出视角评估平移、旋转和跟踪丢失。
-- **B4：articulated 扩展（后续）**。剪刀等可开合物体再比较 CAPTRA 与分部件 FoundationPose；CAPTRA 使用已恢复的官方 SAPIEN 权重，路径见下文"CAPTRA 模型资源"。水壶无铰链，不涉及这一阶段。
+- **B1：剪刀 mask**。按识别方案在真实 D435 图像上区分人工标注与 SAM2.1 自动 mask，分别检查整剪和 bottom/top part，记录实例选择、边界完整性、遮挡、失败类型与延迟。
+- **B2：Eagle 回退**。只在当前分割链路无法定位目标的样本上评估 Eagle/LocateAnything box prompt，确认有稳定收益才保留；模型依赖与 license 另行核查。
+- **B3：FoundationPose bottom root**。先用人工确认的 part mask 验证 bottom 米制 mesh、深度和位姿链路，再接入自动分割；用留出视角评估平移、旋转和跟踪丢失。
+- **B4：articulated 角度与同步观测**。比较 CAPTRA 与分部件 FoundationPose 的 `scissors_joint` 估计；CAPTRA 使用已恢复的官方 SAPIEN 权重，路径见下文"CAPTRA 模型资源"。离线精度可评价后，再验证 root 与 joint 的同拍 fresh 输出。
 - **B5：Isaac ROS 集成**。原生离线基线可用且部署确定采用 ROS 2 后，再比较集成收益、资源占用和端到端延迟。
 
 数据集和 train/heldout 划分在评测前固定。按固定标注与分母报告检测/分割成功率、位姿平移与旋转误差、跟踪丢失率、延迟分布和资源用量；失败样本、对称物体和无有效深度样本分开报告。每次运行归档原始 RGB-D、机器人状态、估计结果、时间戳以及标定、资产和算法版本；成功定义、材料、允许差距和剔除规则在正式对比前冻结。
@@ -67,4 +67,4 @@ CAPTRA 论文中的实采剪刀轨迹示例（Figure 3，arXiv:2104.03437）：
 
 ## 边界与风险
 
-头部固定是外参成立的前提；头部、支架、相机、URDF 或驱动变化后必须重新核对。单主视角的手部遮挡、金属刃面深度缺失、运动模糊需在具体任务上测量。水壶模型已复制到本机，尺度、把手和实物状态待核对；剪刀等 articulated 资产后续再建。图像与机器人状态的时间同步未验证。eth0 和 eth10 的重复 IP 属于网卡配置问题，需部署负责人处理。
+头部固定是外参成立的前提；头部、支架、相机、URDF 或驱动变化后必须重新核对。单主视角的手部遮挡、金属刃面深度缺失、运动模糊需在具体任务上测量。KettleBlack 识别任务已关闭；剪刀当前实测采用 canonical 1x，XY scaled 版本正在打印并留作后续目标，两版资产均保存在 `data/scissors/`。实物匹配、root 对齐、识别与角度精度仍未验证，当前实测证据见[剪刀识别当前状态](object_recognition/scissors_status.md)，后续实施见[剪刀识别实施方案](object_recognition/scissors_recognition.md)。图像与机器人状态的时间同步未验证。eth0 和 eth10 的重复 IP 属于网卡配置问题，需部署负责人处理。

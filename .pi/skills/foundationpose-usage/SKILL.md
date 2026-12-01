@@ -9,7 +9,7 @@ description: 在 robot-perception 中直接使用一次性 robot-recognize-frame
 
 ## 共同前提
 
-Jetson coordinator、D435 和匹配当前 wire schema 的 `fp107_interfaces` 已由部署方启动。当前实验使用 `ROS_DOMAIN_ID=10`；client 不启动服务或相机，也不控制机器人。
+Jetson coordinator/native、D435 publisher 和匹配当前 wire schema 的 `fp107_interfaces` 已由部署方启动。当前 KettleBlack 的 D435 publisher、coordinator/native 与 Workstation client 均使用 `ROS_DOMAIN_ID=0`；client 不启动服务或相机，也不控制机器人。
 
 ### 相机启动设置
 
@@ -26,7 +26,7 @@ RGB 为 848×480，Depth 为 640×480；60/60 是请求 profile，实际输入�
 D435、Jetson coordinator/native 和 Workstation client 使用相同 domain 与 RMW：
 
 ```bash
-export ROS_DOMAIN_ID=10 ROS_LOCALHOST_ONLY=0
+export ROS_DOMAIN_ID=0 ROS_LOCALHOST_ONLY=0
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 ```
 
@@ -50,7 +50,7 @@ ros2 launch fp107_object_perception object_perception.launch.py \
   configuration:="$FP107_INSTALL/fp107_object_perception/share/fp107_object_perception/config/kettleblack.json"
 ```
 
-该配置包含 native `publish_tf=false`。启动上述命令的 shell 同样需要 domain 10 和 Fast DDS 环境；不要启动第二个 D435 或第二个 `/fp107` coordinator。
+该配置包含 native `publish_tf=false`。启动上述命令的 shell 同样需要 domain 0 和 Fast DDS 环境；不要启动第二个 D435 或第二个 `/fp107` coordinator。
 
 每次初始化使用新 prompt directory，并根据本次 frozen snapshot 提供 box 或 labelled points。旧 snapshot、prompt、mask 和位姿不能作为新测量。
 

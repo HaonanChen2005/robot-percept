@@ -37,7 +37,7 @@ docker exec -u 1000:1000 fp_scene03_trt107_isaac_ros32 \
 
 ## Workstation 怎样调用
 
-一次性静态测量：按[当前使用](../object_recognition.md) 构造 client 与本次 prompt，调用 `recognize_frame0()` 或 CLI；每次测量使用新 snapshot 与新 prompt，成功后服务端已 drain。
+一次性静态测量：按 [FoundationPose 使用 skill](../../.pi/skills/foundationpose-usage/SKILL.md) 构造 client 与本次 prompt，调用 `recognize_frame0()` 或 CLI；每次测量使用新 snapshot 与新 prompt，成功后服务端已 drain。
 
 ```text
 新 snapshot → 新 prompt → SAM → registration → drain → position/quaternion

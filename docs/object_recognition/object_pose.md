@@ -2,7 +2,7 @@
 
 `initialize_frame0()` 与 `read_object_pose()` 面向完整 real sim2real 部署：前者在任务开始或场景 reset 时取得初始物体位姿并建立持续观测，后者在 policy rollout 中向 policy 提供当前物体位姿。frame0 只是开始，不是整个 rollout 的静态替代。
 
-当前实现已是 persistent 链路：Jetson Initialize 与 workstation ObjectPoseAdapter 已接通 registration、seed handoff、first tracking 与持续 Observation 的 session；初始化等到首条有效 tracking 才结束并保持 session，随后 native tracking 随新 RGB-D 在后台更新，read 每拍读取最新观测。2026-11-26 的真实跨机测试跑通了这条链路，但完整 30 Hz policy 尚未通过，见下文实测一节。底层一次性接口 recognize_frame0 的用法见[当前使用](../object_recognition.md)，部署与完整数据见 [Jetson 部署](jetson_deploy.md)。
+当前实现已是 persistent 链路：Jetson Initialize 与 workstation ObjectPoseAdapter 已接通 registration、seed handoff、first tracking 与持续 Observation 的 session；初始化等到首条有效 tracking 才结束并保持 session，随后 native tracking 随新 RGB-D 在后台更新，read 每拍读取最新观测。2026-11-26 的真实跨机测试跑通了这条链路，但完整 30 Hz policy 尚未通过，见下文实测一节。底层一次性接口 recognize_frame0 的用法见 [FoundationPose 使用 skill](../../.pi/skills/foundationpose-usage/SKILL.md)，部署与完整数据见 [Jetson 部署](jetson_deploy.md)。
 
 ## 调用逻辑
 
@@ -35,7 +35,7 @@ session 保持：native tracking 随新 RGB-D 在后台持续更新
 
 ## 使用示例
 
-以下示例聚焦 adapter 的调用顺序；client、provider 与 limits 的完整构造见[当前使用](../object_recognition.md)，这里用注释占位，示例不是可直接运行的完整脚本。
+以下示例聚焦 adapter 的调用顺序；client、provider 与 limits 的完整构造见 [FoundationPose 使用 skill](../../.pi/skills/foundationpose-usage/SKILL.md)，这里用注释占位，示例不是可直接运行的完整脚本。
 
 ```python
 from robot_perception.object_recognition import ObjectPoseAdapter
