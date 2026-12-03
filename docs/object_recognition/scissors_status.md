@@ -112,6 +112,6 @@ sim/URDF 与正式服务的 FP 配置仍使用 canonical 1x mesh。识别 XY sca
 
 1. canonical 1x 打印件的 `joint_pos` 已确定取 θ_fp + 1.28°（用户 2026-12-02 决定，见[标定文档](scissors_tag_calibration.md)）。XY scaled 打印件取 θ_fp + 2.92°（用户 2026-12-03 决定）。接入时写进[剪刀 sim2real 接入说明](scissors_sim2real.md)。
 2. 如果后续以 XY scaled 打印件为识别对象：正式服务的 `ScissorsBottom`/`ScissorsTop` 配置换成它的 STL mesh，sim/URDF 换成相同比例的资产。
-3. 录一段在相机前操作剪刀的视频，测 registration 与 tracking 的效果。
+3. 视频 tracking 已测（两个打印件各一段）：手持操作时 top 部件会翻到镜像状态，tracking 目前不能用于 policy。现象、诊断和 hinge 约束测试见[剪刀 tracking 已知问题](scissors_tracking_issues.md)。
 4. 如果下游需要部件的完整 6D 姿态，做 hinge-constrained refinement，减小离轴旋转。
 5. 用正式全图 mask 链路复测开合角误差，再进入 persistent tracking 和 actor 接入。

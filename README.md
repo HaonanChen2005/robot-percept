@@ -9,7 +9,7 @@
 ```text
 robot-perception/
 ├── src/robot_perception/     # Python package
-│   ├── calibration/          # 标定 CLI、固定相机几何、session 采集与离线诊断
+│   ├── calibration/          # 标定 CLI、固定相机几何、session 采集、离线诊断、剪刀 tag 标定
 │   ├── object_recognition/   # 物体识别 client 与公共类型
 │   │   ├── frame0/           # 一次性位姿测量的命令行入口
 │   │   ├── ros/              # ROS transport 集成
@@ -21,8 +21,12 @@ robot-perception/
 │   ├── object_recognition/   # 识别链路回归测试
 │   └── packaging/            # 打包与 entry point 测试
 ├── config/                   # 版本化的相机、标定板与 DDS 配置
+├── scripts/                  # 剪刀实验脚本（Jetson 采集/FP 回放，lab SAM2 mask），不随 package 安装
 ├── docs/                     # 使用说明与专项文档
-├── data/                     # 保留的标定证据、测试 fixtures 与 KettleBlack 模型资产
+├── data/                     # 保留的标定证据、测试 fixtures、KettleBlack 与 Scissors 模型资产
+│   └── scissors/
+│       ├── canonical_1x/     # 1x 剪刀：与 FP/URDF 相同的 part mesh
+│       └── model/            # XY scaled（1.4422 倍）打印件 STL 与 scale.json
 └── out/                      # 保留的报告交付物
 ```
 
@@ -43,11 +47,14 @@ pip install --no-deps .
 
 ## 使用入口
 
-安装后提供三个命令：
+安装后提供四个命令：
 
 - `robot-calibrate`：标定 CLI。`rgbd-snapshot` 从已在运行的 D435 驱动采集有限帧彩色与原生深度，`arm-check` 离线生成机械臂叠图与深度残差诊断；完整子命令见 `robot-calibrate --help`，叠图检查的用法见[机械臂叠图检查](docs/calibration/arm_overlay_check.md)。
 - `robot-extrinsics-ui`：PyQt5 界面，实时订阅 D435 彩色流并检测棋盘，用于内参检查与外参核对。
 - `robot-recognize-frame0`：一次性 frame0 位姿测量，要求 Jetson FoundationPose 服务已在运行且本机已准备 SAM2.1 资产；参数见 `robot-recognize-frame0 --help`。
+- `robot-scissors-tags`：剪刀 AprilTag 开合角离线标定。`detect` 从彩色图检测 bottom/top 两枚 tag 并算出开合角，`calibrate` 把 tag 角与量角器或 FP 角对照，拟合 sign、θ0 与残差。用法见[剪刀 AprilTag 开合角标定](docs/object_recognition/scissors_tag_calibration.md)。
+
+`scripts/` 中是剪刀实验用的一次性脚本，不是 package 的一部分。`jetson_*` 在 Jetson 上运行（RGB-D 采集、FP 回放与 tracking 回放），其余在 lab 上运行（SAM2 part mask、tag 逐帧检测、投影图）。每个脚本的用途见[标定文档](docs/object_recognition/scissors_tag_calibration.md)。
 
 Python 调用的公共入口从 `robot_perception.object_recognition` 导出：一次性测量用 `RecognitionClient`，persistent 读取用 `ObjectPoseAdapter`，SAM 侧用 `Sam2Provider`／`Sam2Config` 生成 mask、`CurrentSnapshotPrompt` 为当前 frozen snapshot 提供 prompt。完整可运行的示例与 prompt 目录约定见 [FoundationPose 使用 skill](.pi/skills/foundationpose-usage/SKILL.md)和 [sim2real 位姿接口](docs/object_recognition/object_pose.md)。
 
@@ -67,7 +74,9 @@ PYTHONNOUSERSITE=1 python -m unittest discover -s tests -v
 - [sim2real 位姿接口](docs/object_recognition/object_pose.md)：persistent `ObjectPoseAdapter` 的调用顺序与重测语义。
 - [Jetson frame0 部署](docs/object_recognition/jetson_deploy.md)：Jetson FoundationPose 服务的准备与启动。
 - [头部 D435 相机标定](docs/calibration/d435_head.md)与[机械臂叠图检查](docs/calibration/arm_overlay_check.md)：标定方法、结果与诊断工具。
-- [剪刀识别当前状态](docs/object_recognition/scissors_status.md)：KettleBlack 任务已关闭；Scissors 当前 canonical 1x 实测的三次 registration 结果、同帧 joint candidate 与后续边界，XY scaled 版本留作打印后的后续目标。
+- [剪刀识别当前状态](docs/object_recognition/scissors_status.md)：KettleBlack 任务已关闭；Scissors 有 canonical 1x 与 XY scaled（1.4422 倍）两个打印件，两者的 registration 结果、开合角标定汇总与后续边界。
+- [剪刀 AprilTag 开合角标定](docs/object_recognition/scissors_tag_calibration.md)：两个打印件各自的 sign、θ0 与误差。canonical 1x 取 `joint_pos = θ_fp + 1.28°`，XY scaled 取 `joint_pos = θ_fp + 2.92°`，两者不能互换；XY scaled 的 FP 必须用它自己的 STL mesh。
+- [剪刀 tracking 已知问题](docs/object_recognition/scissors_tracking_issues.md)：视频 tracking 中 top 部件翻转的现象、原因诊断、hinge 约束测试结果与未解决的问题。
 - 附加材料：[候选方案评估](docs/object_recognition/algorithm_options.md)、[水壶识别计划](docs/object_recognition/kettleblack_plan.md)、[剪刀识别实施方案](docs/object_recognition/scissors_recognition.md)、[剪刀 sim2real 接入说明](docs/object_recognition/scissors_sim2real.md)、[部署与感知路线](docs/vision_deployment_plan.md)。
 
 真实 one-shot 与 persistent 短测都曾在真实 Jetson 链路上跑通；本轮精简重组后尚未在真实 Jetson 上重跑。完整 30 Hz policy rollout、动态精度、freshness 认证与长期稳定均未验收；返回的物体位姿不构成精度认证或运动授权。
